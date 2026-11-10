@@ -13,3 +13,9 @@ it('detalha por faixa e soma o total', () => {
   expect(r.aliquotaEfetiva).toBeCloseTo(0.08627, 4);
 });
 it('base zero tem alíquota efetiva zero', () => expect(calcularInss(0, T).aliquotaEfetiva).toBe(0));
+it('arredonda uma vez só, no total, como no cálculo pela parcela a deduzir', () => {
+  // Exato: 10590 + 11292,12 + 16000,20 + 74,20 = 37956,52. Arredondando faixa a faixa daria 37956.
+  const r = calcularInss(400533, T);
+  expect(r.total).toBe(37957);
+  expect(r.faixas.reduce((s, f) => s + f.valor, 0)).toBe(r.total);
+});

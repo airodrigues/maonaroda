@@ -59,9 +59,11 @@ export function calcularFerias(e: EntradaFerias, tabela: TabelaLegal): Resultado
   const tercoAbono = proporcional(abono, 1, 3);
   const adiantamento13 = e.adiantar13 ? arredondar(e.salario / 2) : 0;
 
-  const { feriasGozadas, abonoPecuniario } = tabela.incidencias;
+  const { feriasGozadas, abonoPecuniario, tercoAbonoPecuniario } = tabela.incidencias;
   const baseDe = (tributo: 'inss' | 'irrf') =>
-    (feriasGozadas[tributo] ? ferias + terco : 0) + (abonoPecuniario[tributo] ? abono + tercoAbono : 0);
+    (feriasGozadas[tributo] ? ferias + terco : 0) +
+    (abonoPecuniario[tributo] ? abono : 0) +
+    (tercoAbonoPecuniario[tributo] ? tercoAbono : 0);
 
   const inss = calcularInss(baseDe('inss'), tabela);
   const irrf = calcularIrrf(

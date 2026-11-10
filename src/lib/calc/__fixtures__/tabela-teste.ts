@@ -42,6 +42,7 @@ export const TABELA_TESTE: TabelaLegal = {
     avisoIndenizado: { inss: false, irrf: false },
     feriasIndenizadas: { inss: false, irrf: false },
     abonoPecuniario: { inss: false, irrf: false },
+    tercoAbonoPecuniario: { inss: false, irrf: false },
   },
   fgts: { aliquota: 0.08, multaSemJustaCausa: 0.4, multaAcordo: 0.2, saqueAcordo: 0.8 },
   fontes: [FONTE_TESTE],

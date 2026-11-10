@@ -23,7 +23,8 @@ export type Verba =
   | 'decimoTerceiro'
   | 'feriasIndenizadas'
   | 'feriasGozadas'
-  | 'abonoPecuniario';
+  | 'abonoPecuniario'
+  | 'tercoAbonoPecuniario';
 
 export interface TabelaLegal {
   ano: number;
