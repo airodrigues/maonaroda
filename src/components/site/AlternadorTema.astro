@@ -1,0 +1,28 @@
+---
+import Icone from './Icone.astro';
+---
+
+<button
+  type="button"
+  data-alternar-tema
+  aria-label="Alternar tema claro/escuro"
+  class="botao botao-claro pressionavel h-11 w-11 p-0"
+>
+  <span class="dark:hidden"><Icone nome="moon" tamanho={20} /></span>
+  <span class="hidden dark:inline"><Icone nome="sun" tamanho={20} /></span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-alternar-tema]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const raiz = document.documentElement;
+      const novo = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+      raiz.dataset.tema = novo;
+      try {
+        localStorage.setItem('tema', novo);
+      } catch {
+        // Navegação privada sem armazenamento: o tema vale só nesta página.
+      }
+    });
+  });
+</script>

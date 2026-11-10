@@ -1,9 +1,10 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
 @custom-variant dark (&:where([data-tema='escuro'], [data-tema='escuro'] *));
 
+/* Tokens fixos da marca. */
 @theme {
   --color-marca: #ffd60a;
   --color-tinta: #141414;
@@ -20,40 +21,230 @@
   --radius-cartao: 18px;
   --radius-campo: 12px;
 
-  --shadow-dura: 4px 4px 0 var(--color-tinta);
+  --container-pagina: 75rem;
+  --container-leitura: 44rem;
+}
+
+/* Tokens que mudam com o tema ou com a superfície (ver .sobre-cor). */
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-contorno: var(--contorno);
+  --color-erro: var(--erro);
+  --color-realce: var(--realce);
+
+  --shadow-dura: 4px 4px 0 var(--contorno);
+  --shadow-dura-sm: 2px 2px 0 var(--contorno);
 }
 
 :root {
   --fundo: var(--color-creme);
   --cartao: var(--color-papel);
   --texto: var(--color-tinta);
+  --suave: #4d4a3f;
   --contorno: var(--color-tinta);
+  --erro: #a3140c;
+  --realce: #fff3b0;
+  color-scheme: light;
 }
 
 :root[data-tema='escuro'] {
   --fundo: #141414;
-  --cartao: #222222;
+  --cartao: #232323;
   --texto: #fffbea;
+  --suave: #cfcab6;
   --contorno: #fffbea;
+  --erro: #ff9b93;
+  --realce: #3a3410;
+  color-scheme: dark;
 }
 
+/* Sem JavaScript o atributo data-tema não existe: segue o sistema. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema='claro']) {
+  :root:not([data-tema]) {
     --fundo: #141414;
-    --cartao: #222222;
+    --cartao: #232323;
     --texto: #fffbea;
+    --suave: #cfcab6;
     --contorno: #fffbea;
+    --erro: #ff9b93;
+    --realce: #3a3410;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--font-texto);
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--font-texto);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-.valor {
-  font-variant-numeric: tabular-nums;
+@layer components {
+  /* Largura máxima e respiro lateral de toda seção. */
+  .miolo {
+    width: 100%;
+    max-width: var(--container-pagina);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (width >= 40rem) {
+    .miolo {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Superfície colorida (amarelo ou cor de assunto): texto e contorno pretos nos dois temas. */
+  .sobre-cor {
+    --texto: var(--color-tinta);
+    --suave: #3d3a30;
+    --contorno: var(--color-tinta);
+    --cartao: var(--color-papel);
+    --erro: #a3140c;
+    color: var(--color-tinta);
+  }
+
+  .cartao {
+    background: var(--cartao);
+    color: var(--texto);
+    border: 2px solid var(--contorno);
+    border-radius: var(--radius-cartao);
+    box-shadow: var(--shadow-dura);
+  }
+
+  /* Cartão ou botão clicável: afunda ao pressionar. */
+  .pressionavel {
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .pressionavel:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--contorno);
+  }
+  .pressionavel:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--contorno);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-tinta);
+    background: var(--color-marca);
+    border: 2px solid var(--contorno);
+    border-radius: var(--radius-campo);
+    box-shadow: var(--shadow-dura-sm);
+    cursor: pointer;
+  }
+  .botao-claro {
+    color: var(--texto);
+    background: var(--cartao);
+  }
+
+  .valor {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Texto corrido vindo do Markdown ("Como calculamos", institucionais). */
+  .prosa {
+    max-width: var(--container-leitura);
+  }
+  .prosa > * + * {
+    margin-top: 1em;
+  }
+  .prosa h2 {
+    font-size: 1.5rem;
+    margin-top: 2em;
+  }
+  .prosa h3 {
+    font-size: 1.2rem;
+    margin-top: 1.6em;
+  }
+  .prosa ul,
+  .prosa ol {
+    padding-left: 1.4em;
+  }
+  .prosa ul {
+    list-style: disc;
+  }
+  .prosa ol {
+    list-style: decimal;
+  }
+  .prosa li + li {
+    margin-top: 0.4em;
+  }
+  .prosa a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prosa strong {
+    font-weight: 700;
+  }
+  .prosa table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .prosa th,
+  .prosa td {
+    padding: 0.45rem 0.75rem;
+    border: 1.5px solid var(--contorno);
+    text-align: left;
+  }
+  .prosa th {
+    background: var(--realce);
+    font-weight: 700;
+  }
+}
+
+/* Menu recolhido no celular e no tablet. Sem JavaScript, fica sempre aberto. */
+.menu-botao {
+  display: none;
+}
+@media (width < 64rem) {
+  .js .menu-botao {
+    display: inline-flex;
+  }
+  .js .menu-principal:not([data-aberto]) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,5 +253,6 @@ body {
   *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

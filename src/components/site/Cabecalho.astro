@@ -1,0 +1,69 @@
+---
+import { ASSUNTOS } from '../../data/assuntos';
+import AlternadorTema from './AlternadorTema.astro';
+import Icone from './Icone.astro';
+
+const caminho = Astro.url.pathname;
+---
+
+<header class="sobre-cor border-b-2 border-tinta bg-marca">
+  <div class="miolo flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+    <a href="/" class="font-titulo text-2xl leading-none font-extrabold tracking-tight sm:text-[1.7rem]">
+      mão na roda
+    </a>
+
+    <div class="ml-auto flex items-center gap-2 lg:order-3 lg:ml-0">
+      <AlternadorTema />
+      <button
+        type="button"
+        class="menu-botao botao botao-claro pressionavel h-11 w-11 p-0"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        data-menu-botao
+      >
+        <span data-menu-icone="abrir"><Icone nome="menu" tamanho={22} /></span>
+        <span data-menu-icone="fechar" hidden><Icone nome="x" tamanho={22} /></span>
+      </button>
+    </div>
+
+    <nav id="menu-principal" aria-label="Assuntos" class="menu-principal w-full lg:order-2 lg:ml-auto lg:w-auto">
+      <ul class="flex flex-col gap-1 pb-2 lg:flex-row lg:items-center lg:gap-1 lg:pb-0">
+        {
+          ASSUNTOS.map((assunto) => {
+            const atual = caminho.startsWith(`/${assunto.slug}/`);
+            return (
+              <li>
+                <a
+                  href={`/${assunto.slug}/`}
+                  aria-current={atual ? 'page' : undefined}
+                  class:list={[
+                    'flex min-h-11 items-center rounded-campo px-3 font-bold hover:bg-tinta hover:text-marca',
+                    atual && 'bg-tinta text-marca',
+                  ]}
+                >
+                  {assunto.nome}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-menu-botao]');
+  const menu = document.getElementById('menu-principal');
+  if (botao && menu) {
+    botao.addEventListener('click', () => {
+      const abrir = !menu.hasAttribute('data-aberto');
+      menu.toggleAttribute('data-aberto', abrir);
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+      botao.querySelector('[data-menu-icone="abrir"]')?.toggleAttribute('hidden', abrir);
+      botao.querySelector('[data-menu-icone="fechar"]')?.toggleAttribute('hidden', !abrir);
+    });
+  }
+</script>

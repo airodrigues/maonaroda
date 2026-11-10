@@ -1,0 +1,80 @@
+---
+import { SITE } from '../../config';
+import { ASSUNTOS } from '../../data/assuntos';
+import { publicadas, urlFerramenta } from '../../lib/ferramentas';
+import Icone from './Icone.astro';
+
+const ferramentas = await publicadas();
+const institucionais = [
+  { nome: 'Sobre o site', url: '/sobre/' },
+  { nome: 'Como conferimos as regras', url: '/metodologia/' },
+  { nome: 'Privacidade', url: '/privacidade/' },
+];
+const classeLink = 'inline-flex min-h-11 items-center underline-offset-4 hover:underline';
+---
+
+<footer class="mt-16 border-t-2 border-contorno bg-tinta text-creme">
+  <div class="miolo grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <p class="font-titulo text-2xl font-extrabold text-marca">mão na roda</p>
+      <p class="mt-3 flex max-w-xs items-start gap-2 text-sm">
+        <Icone nome="lock" tamanho={18} class="mt-0.5" />
+        <span>O que você digita fica no seu navegador. Nada é enviado para a gente nem para ninguém.</span>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-lg">Assuntos</h2>
+      <ul class="mt-2">
+        {
+          ASSUNTOS.map((assunto) => (
+            <li>
+              <a href={`/${assunto.slug}/`} class={classeLink}>
+                {assunto.nome}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      ferramentas.length > 0 && (
+        <div>
+          <h2 class="text-lg">Ferramentas</h2>
+          <ul class="mt-2">
+            {ferramentas.map((f) => (
+              <li>
+                <a href={urlFerramenta(f)} class={classeLink}>
+                  {f.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div>
+      <h2 class="text-lg">O site</h2>
+      <ul class="mt-2">
+        {
+          institucionais.map((pagina) => (
+            <li>
+              <a href={pagina.url} class={classeLink}>
+                {pagina.nome}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-creme/25">
+    <p class="miolo py-4 text-sm">
+      {SITE.nome}, {SITE.anoVigente}. Os resultados são estimativas e não substituem o cálculo do RH, do contador ou
+      do sindicato.
+    </p>
+  </div>
+</footer>

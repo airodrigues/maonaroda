@@ -1,0 +1,40 @@
+---
+// Ícone Lucide embutido como SVG no HTML, lido do pacote lucide-static durante o build.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  nome: string;
+  tamanho?: number;
+  class?: string;
+}
+
+const { nome, tamanho = 24, class: classe } = Astro.props;
+
+if (!/^[a-z0-9-]+$/.test(nome)) throw new Error(`Nome de ícone inválido: ${nome}`);
+const arquivo = path.join(process.cwd(), 'node_modules/lucide-static/icons', `${nome}.svg`);
+if (!fs.existsSync(arquivo)) throw new Error(`Ícone Lucide inexistente: ${nome}`);
+
+const miolo = fs
+  .readFileSync(arquivo, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .trim();
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={tamanho}
+  height={tamanho}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['shrink-0', classe]}
+  set:html={miolo}
+/>

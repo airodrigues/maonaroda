@@ -1,19 +1,15 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 ---
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{SITE.nome}</title>
-  </head>
-  <body>
-    <main class="bg-marca p-6">
-      <h1 class="font-titulo text-4xl font-extrabold text-tinta">{SITE.nome}</h1>
-      <div class="mt-6 rounded-cartao border-2 border-tinta bg-papel p-4 text-tinta shadow-dura">
-        <p class="font-texto">Calculadoras grátis para o seu dia a dia.</p>
+
+<Base titulo={SITE.nome} descricao="Calculadoras grátis para o seu dia a dia, com a conta aberta e as regras de 2026.">
+  <section class="sobre-cor border-b-2 border-tinta bg-marca">
+    <div class="miolo py-10">
+      <h1 class="text-4xl sm:text-5xl">Contas do dia a dia, resolvidas na hora</h1>
+      <div class="cartao mt-6 max-w-leitura p-4">
+        <p>Calculadoras grátis, sem cadastro e sem enrolação.</p>
       </div>
-    </main>
-  </body>
-</html>
+    </div>
+  </section>
+</Base>

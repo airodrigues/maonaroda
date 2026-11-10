@@ -1,0 +1,22 @@
+---
+// Espaço reservado para anúncio. Enquanto SITE.anuncios for false, não renderiza nada.
+// Quando for ligado, a altura já fica reservada para o layout não pular.
+import { SITE } from '../../config';
+
+interface Props {
+  posicao: 'resultado' | 'texto';
+}
+
+const { posicao } = Astro.props;
+const anuncios: boolean = SITE.anuncios;
+---
+
+{
+  anuncios && (
+    <aside
+      aria-label="Publicidade"
+      data-espaco-anuncio={posicao}
+      class:list={['mx-auto w-full max-w-leitura', posicao === 'resultado' ? 'min-h-[100px]' : 'min-h-[250px]']}
+    />
+  )
+}
