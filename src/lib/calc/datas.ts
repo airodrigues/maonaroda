@@ -38,7 +38,7 @@ export function formatarData(iso: string): string {
 }
 
 function partes(data: string): [ano: number, mes: number, dia: number] {
-  const [ano, mes, dia] = data.split('-').map(Number);
+  const [ano = 0, mes = 0, dia = 0] = data.split('-').map(Number);
   return [ano, mes, dia];
 }
 

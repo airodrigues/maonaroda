@@ -17,6 +17,6 @@ it('descontos acima do bruto: líquido zero e aviso', () => {
 });
 it('valida', () => {
   expect(validarSalario({ bruto: 500000, dependentes: 0, pensao: 0, outrosDescontos: 0 })).toEqual([]);
-  expect(validarSalario({ bruto: 500000, dependentes: -1, pensao: 0, outrosDescontos: 0 })[0].campo).toBe('dependentes');
-  expect(validarSalario({ bruto: 500000, dependentes: 21, pensao: 0, outrosDescontos: 0 })[0].campo).toBe('dependentes');
+  expect(validarSalario({ bruto: 500000, dependentes: -1, pensao: 0, outrosDescontos: 0 })[0]?.campo).toBe('dependentes');
+  expect(validarSalario({ bruto: 500000, dependentes: 21, pensao: 0, outrosDescontos: 0 })[0]?.campo).toBe('dependentes');
 });

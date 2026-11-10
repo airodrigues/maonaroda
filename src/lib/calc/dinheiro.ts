@@ -26,18 +26,12 @@ export function parseMoeda(texto: string): Centavos | null {
   const limpo = texto.replace(/R\$/gi, '').replace(/\s/g, '');
   if (!/^\d[\d.]*(,\d{0,2})?$/.test(limpo)) return null;
 
-  let inteiro: string;
-  let decimal = '';
-  if (limpo.includes(',')) {
-    [inteiro, decimal = ''] = limpo.split(',');
-  } else {
-    const pontoDecimal = /^(\d+)\.(\d{1,2})$/.exec(limpo);
-    if (pontoDecimal) {
-      [, inteiro, decimal] = pontoDecimal;
-    } else {
-      inteiro = limpo;
-    }
-  }
+  // Com vírgula, ela é o decimal e os pontos são milhar. Só com ponto, um único ponto
+  // seguido de 1 ou 2 dígitos é decimal ("5000.5"); qualquer outro ponto é milhar ("5.000").
+  const porVirgula = limpo.split(',');
+  const pontoDecimal = porVirgula.length === 1 ? /^(\d+)\.(\d{1,2})$/.exec(limpo) : null;
+  const inteiro = pontoDecimal?.[1] ?? porVirgula[0] ?? '';
+  const decimal = pontoDecimal?.[2] ?? porVirgula[1] ?? '';
 
   const digitos = inteiro.replace(/\./g, '');
   if (digitos.length > 11) return null;

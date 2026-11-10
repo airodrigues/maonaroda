@@ -24,7 +24,7 @@ it('usa regrasVerba.decimoTerceiro da tabela', () => {
 it('valida meses de 1 a 12', () => {
   const e = { salario: 300000, dependentes: 0, mediaAdicionais: 0 };
   expect(validarDecimo({ ...e, meses: 12 })).toEqual([]);
-  expect(validarDecimo({ ...e, meses: 0 })[0].campo).toBe('meses');
-  expect(validarDecimo({ ...e, meses: 13 })[0].campo).toBe('meses');
-  expect(validarDecimo({ ...e, meses: 2.5 })[0].campo).toBe('meses');
+  expect(validarDecimo({ ...e, meses: 0 })[0]?.campo).toBe('meses');
+  expect(validarDecimo({ ...e, meses: 13 })[0]?.campo).toBe('meses');
+  expect(validarDecimo({ ...e, meses: 2.5 })[0]?.campo).toBe('meses');
 });

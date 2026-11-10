@@ -41,7 +41,8 @@ export function calcularIrrf(entrada: EntradaIrrf, tabela: TabelaLegal): Resulta
   const deducoes = simplificado ? descontoSimplificado : deducoesLegais;
   const base = Math.max(0, rendimento - deducoes);
 
-  const faixa = faixas.find((f) => f.ate === null || base <= f.ate) ?? faixas[faixas.length - 1];
+  const faixa = faixas.find((f) => f.ate === null || base <= f.ate) ?? faixas.at(-1);
+  if (!faixa) throw new Error('Tabela de IRRF sem faixas.');
   const impostoSemReducao = Math.max(0, arredondar(base * faixa.aliquota) - faixa.deducao);
   const reducao = aplicaReducao ? Math.min(impostoSemReducao, reducaoDoImposto(rendimento, tabela)) : 0;
   const total = impostoSemReducao - reducao;
