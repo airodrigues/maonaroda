@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 .wrangler/
+test-results/
+playwright-report/

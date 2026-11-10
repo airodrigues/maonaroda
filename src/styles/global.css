@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@custom-variant dark (&:where([data-tema='escuro'], [data-tema='escuro'] *));
+
+@theme {
+  --color-marca: #ffd60a;
+  --color-tinta: #141414;
+  --color-creme: #fffbea;
+  --color-papel: #ffffff;
+  --color-assunto-trabalho: #ffd60a;
+  --color-assunto-mei: #b8f2c9;
+  --color-assunto-financas: #bfddff;
+  --color-assunto-documentos: #ffc9de;
+
+  --font-titulo: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-texto: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-cartao: 18px;
+  --radius-campo: 12px;
+
+  --shadow-dura: 4px 4px 0 var(--color-tinta);
+}
+
+:root {
+  --fundo: var(--color-creme);
+  --cartao: var(--color-papel);
+  --texto: var(--color-tinta);
+  --contorno: var(--color-tinta);
+}
+
+:root[data-tema='escuro'] {
+  --fundo: #141414;
+  --cartao: #222222;
+  --texto: #fffbea;
+  --contorno: #fffbea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --fundo: #141414;
+    --cartao: #222222;
+    --texto: #fffbea;
+    --contorno: #fffbea;
+  }
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-texto);
+}
+
+.valor {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+---
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.nome}</title>
+  </head>
+  <body>
+    <main class="bg-marca p-6">
+      <h1 class="font-titulo text-4xl font-extrabold text-tinta">{SITE.nome}</h1>
+      <div class="mt-6 rounded-cartao border-2 border-tinta bg-papel p-4 text-tinta shadow-dura">
+        <p class="font-texto">Calculadoras grátis para o seu dia a dia.</p>
+      </div>
+    </main>
+  </body>
+</html>
