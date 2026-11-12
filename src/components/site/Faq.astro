@@ -1,0 +1,27 @@
+---
+// Perguntas frequentes como <details>: abrem sem JavaScript e o texto fica no HTML para busca.
+import Icone from './Icone.astro';
+
+interface Props {
+  itens: { pergunta: string; resposta: string }[];
+}
+
+const { itens } = Astro.props;
+---
+
+<section aria-labelledby="titulo-faq" class="max-w-leitura">
+  <h2 id="titulo-faq" class="text-2xl sm:text-3xl">Perguntas frequentes</h2>
+  <div class="mt-5 grid gap-3">
+    {
+      itens.map((item) => (
+        <details class="group cartao">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold [&::-webkit-details-marker]:hidden">
+            <span>{item.pergunta}</span>
+            <Icone nome="chevron-down" tamanho={20} class="transition-transform group-open:rotate-180" />
+          </summary>
+          <p class="border-t-2 border-contorno px-4 py-3">{item.resposta}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

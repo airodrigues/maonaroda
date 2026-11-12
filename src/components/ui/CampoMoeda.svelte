@@ -15,7 +15,11 @@
   const formato = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const formatar = (centavos: Centavos) => formato.format(centavos / 100);
 
-  let texto = $state(valor === null ? '' : formatar(valor));
+  // O que foi digitado antes de o JavaScript carregar (celular lento) não se perde na hidratação.
+  const digitadoAntes =
+    typeof document === 'undefined' ? '' : ((document.getElementById(id) as HTMLInputElement | null)?.value ?? '');
+  let texto = $state(digitadoAntes || (valor === null ? '' : formatar(valor)));
+  if (digitadoAntes) valor = parseMoeda(digitadoAntes);
 
   // Valor trocado por fora (link compartilhado, botão de limpar): o texto acompanha.
   $effect(() => {

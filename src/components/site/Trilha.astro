@@ -1,0 +1,36 @@
+---
+// Trilha de navegação (Início › Assunto › Página). O último item é a página atual, sem link.
+import Icone from './Icone.astro';
+
+interface Props {
+  itens: { nome: string; url: string }[];
+}
+
+const { itens } = Astro.props;
+---
+
+<nav aria-label="Trilha" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-1 gap-y-1">
+    {
+      itens.map((item, i) => {
+        const ultimo = i === itens.length - 1;
+        return (
+          <li class="flex items-center gap-1">
+            {ultimo ? (
+              <span aria-current="page" class="font-semibold">
+                {item.nome}
+              </span>
+            ) : (
+              <>
+                <a href={item.url} class="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-3">
+                  {item.nome}
+                </a>
+                <Icone nome="chevron-right" tamanho={16} class="text-suave" />
+              </>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

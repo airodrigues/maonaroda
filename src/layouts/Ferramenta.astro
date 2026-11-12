@@ -1,0 +1,126 @@
+---
+// Página de ferramenta: trilha, título, calculadora (slot), "Como calculamos" (corpo do Markdown),
+// fontes, FAQ, relacionadas e aviso de estimativa. Nunca há anúncio entre formulário e resultado:
+// o primeiro espaço de anúncio fica depois da calculadora inteira.
+import { render } from 'astro:content';
+import Base from './Base.astro';
+import CartaoFerramenta from '../components/site/CartaoFerramenta.astro';
+import EspacoAnuncio from '../components/site/EspacoAnuncio.astro';
+import Faq from '../components/site/Faq.astro';
+import Icone from '../components/site/Icone.astro';
+import Trilha from '../components/site/Trilha.astro';
+import { SITE } from '../config';
+import { ASSUNTOS } from '../data/assuntos';
+import { relacionadas, urlFerramenta, type Ferramenta } from '../lib/ferramentas';
+import { jsonLdFaq, jsonLdFerramenta, jsonLdTrilha } from '../lib/seo';
+
+interface Props {
+  ferramenta: Ferramenta;
+  /** H1; padrão: tituloConversa da ferramenta. */
+  titulo?: string;
+  descricao?: string;
+  canonica?: string;
+}
+
+const { ferramenta, titulo = ferramenta.tituloConversa, descricao = ferramenta.descricao, canonica } = Astro.props;
+
+const assunto = ASSUNTOS.find((a) => a.slug === ferramenta.assunto);
+if (!assunto) throw new Error(`Assunto inexistente: ${ferramenta.assunto}`);
+
+const { Content } = await render(ferramenta.entrada);
+const outras = await relacionadas(ferramenta);
+const faq = ferramenta.faq ?? [];
+const fontes = ferramenta.fontes ?? [];
+const url = new URL(canonica ?? urlFerramenta(ferramenta), SITE.url).href;
+
+const trilha = [
+  { nome: 'Início', url: `${SITE.url}/` },
+  { nome: assunto.nome, url: `${SITE.url}/${assunto.slug}/` },
+  { nome: ferramenta.titulo, url },
+];
+
+const atualizadoEm = ferramenta.atualizadoEm?.toLocaleDateString('pt-BR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq.length ? [jsonLdFaq(faq)] : [])];
+const tituloPagina = `${ferramenta.titulo} ${SITE.anoVigente}`;
+---
+
+<Base titulo={tituloPagina} descricao={descricao} canonica={url} jsonLd={jsonLd}>
+  <div class="sobre-cor border-b-2 border-tinta bg-marca">
+    <div class="miolo pt-2 pb-6 sm:pb-8">
+      <Trilha itens={trilha} />
+      <h1 class="mt-2 text-3xl sm:text-5xl">{titulo}</h1>
+      <p class="mt-2 max-w-leitura sm:text-lg">{descricao}</p>
+    </div>
+  </div>
+
+  <div class="miolo grid gap-10 py-6 sm:py-8">
+    <div>
+      <slot />
+      <noscript>
+        <p class="cartao mt-4 p-4 font-semibold">Esta calculadora precisa de JavaScript ativado.</p>
+      </noscript>
+    </div>
+
+    <slot name="apos-resultado" />
+    <EspacoAnuncio posicao="resultado" />
+    <slot name="extra" />
+
+    <section aria-labelledby="titulo-como-calculamos" class="prosa">
+      <h2 id="titulo-como-calculamos" class="!mt-0 text-2xl sm:!text-3xl">Como calculamos</h2>
+      <Content />
+      <EspacoAnuncio posicao="texto" />
+
+      {
+        fontes.length > 0 && (
+          <>
+            <h3>Fontes oficiais</h3>
+            <ul>
+              {fontes.map((f) => (
+                <li>
+                  <a href={f.url} rel="noopener" target="_blank">
+                    {f.nome}
+                    <span class="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+      {atualizadoEm && <p class="text-sm text-suave">Atualizado em {atualizadoEm}.</p>}
+    </section>
+
+    {faq.length > 0 && <Faq itens={faq} />}
+
+    {
+      outras.length > 0 && (
+        <section aria-labelledby="titulo-relacionadas">
+          <h2 id="titulo-relacionadas" class="text-2xl sm:text-3xl">
+            Veja também
+          </h2>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {outras.map((f) => (
+              <li>
+                <CartaoFerramenta ferramenta={f} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <aside aria-label="Aviso" class="flex max-w-leitura gap-3 rounded-cartao border-2 border-dashed border-contorno p-4">
+      <Icone nome="info" tamanho={22} class="mt-0.5" />
+      <p>
+        O resultado é uma estimativa com as regras de {SITE.anoVigente} e não substitui o cálculo do RH, do contador
+        ou do sindicato. Acordos e convenções coletivas podem mudar os valores.
+      </p>
+    </aside>
+  </div>
+</Base>

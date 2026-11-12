@@ -1,0 +1,13 @@
+---
+import SalarioLiquido from '../../../components/ferramentas/SalarioLiquido.svelte';
+import { tabelaVigente } from '../../../data/legal';
+import Ferramenta from '../../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../../lib/ferramentas';
+
+const ferramenta = await ferramentaPorSlug('salario-liquido');
+const tabela = tabelaVigente();
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <SalarioLiquido tabela={tabela} client:load />
+</Ferramenta>
