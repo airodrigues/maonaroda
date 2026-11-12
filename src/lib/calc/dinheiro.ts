@@ -18,11 +18,8 @@ export function proporcional(valor: Centavos, numerador: number, denominador: nu
   return arredondar((valor * numerador) / denominador);
 }
 
-/**
- * Lê o que a pessoa digitou ou colou ("5.000,50", "5000.5", "R$ 5.000") e devolve centavos.
- * Texto vazio, lixo ou valor acima de VALOR_MAXIMO devolvem null.
- */
-export function parseMoeda(texto: string): Centavos | null {
+/** Separa parte inteira (só dígitos) e decimal do texto digitado; null se não tem forma de número. */
+function separarMoeda(texto: string): { digitos: string; decimal: string } | null {
   const limpo = texto.replace(/R\$/gi, '').replace(/\s/g, '');
   if (!/^\d[\d.]*(,\d{0,2})?$/.test(limpo)) return null;
 
@@ -32,11 +29,30 @@ export function parseMoeda(texto: string): Centavos | null {
   const pontoDecimal = porVirgula.length === 1 ? /^(\d+)\.(\d{1,2})$/.exec(limpo) : null;
   const inteiro = pontoDecimal?.[1] ?? porVirgula[0] ?? '';
   const decimal = pontoDecimal?.[2] ?? porVirgula[1] ?? '';
+  return { digitos: inteiro.replace(/\./g, ''), decimal };
+}
 
-  const digitos = inteiro.replace(/\./g, '');
-  if (digitos.length > 11) return null;
-  const valor = Number(digitos) * 100 + Number(decimal.padEnd(2, '0'));
-  return valor > VALOR_MAXIMO ? null : valor;
+/** Centavos do texto, sem olhar o limite; null se não é número ou é grande demais para contar. */
+function centavosSemLimite(texto: string): Centavos | null {
+  const partes = separarMoeda(texto);
+  if (!partes) return null;
+  if (partes.digitos.length > 11) return Infinity;
+  return Number(partes.digitos) * 100 + Number(partes.decimal.padEnd(2, '0'));
+}
+
+/**
+ * Lê o que a pessoa digitou ou colou ("5.000,50", "5000.5", "R$ 5.000") e devolve centavos.
+ * Texto vazio, lixo ou valor acima de VALOR_MAXIMO devolvem null.
+ */
+export function parseMoeda(texto: string): Centavos | null {
+  const valor = centavosSemLimite(texto);
+  return valor === null || valor > VALOR_MAXIMO ? null : valor;
+}
+
+/** O texto é um número, mas passa de VALOR_MAXIMO (para o campo explicar por que recusou). */
+export function excedeMaximo(texto: string): boolean {
+  const valor = centavosSemLimite(texto);
+  return valor !== null && valor > VALOR_MAXIMO;
 }
 
 const formatoMoeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });

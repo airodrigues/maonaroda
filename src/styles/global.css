@@ -39,7 +39,8 @@
   --shadow-dura-sm: 2px 2px 0 var(--contorno);
 }
 
-:root {
+:root,
+[data-tema='claro'] {
   --fundo: var(--color-creme);
   --cartao: var(--color-papel);
   --texto: var(--color-tinta);
@@ -50,7 +51,8 @@
   color-scheme: light;
 }
 
-:root[data-tema='escuro'] {
+/* Sem ":root" de propósito: um trecho com data-tema (a vitrine de componentes) troca de tema sozinho. */
+[data-tema='escuro'] {
   --fundo: #141414;
   --cartao: #232323;
   --texto: #fffbea;

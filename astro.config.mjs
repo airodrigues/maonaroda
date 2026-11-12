@@ -8,6 +8,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [svelte(), sitemap()],
+  integrations: [svelte(), sitemap({ filter: (pagina) => !pagina.includes('/dev/') })],
   vite: { plugins: [tailwindcss()] },
 });

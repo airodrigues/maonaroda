@@ -1,0 +1,28 @@
+---
+// Vitrine dos componentes de interface (/dev/componentes/). Existe só no `npm run dev` e no
+// build de teste (VITRINE=1); o build de produção não gera esta página.
+import Base from '../../layouts/Base.astro';
+import Vitrine from '../../components/dev/Vitrine.svelte';
+
+export function getStaticPaths() {
+  const gerar = import.meta.env.DEV || process.env['VITRINE'] === '1';
+  return gerar ? [{ params: { pagina: 'componentes' } }] : [];
+}
+---
+
+<Base titulo="Vitrine de componentes" descricao="Página interna de conferência dos componentes." noindex>
+  <div class="miolo py-8">
+    <h1 class="text-3xl sm:text-4xl">Vitrine de componentes</h1>
+    <p class="mt-2 text-suave">Cada componente nos dois temas. Página interna, fora do site publicado.</p>
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <section id="vitrine-claro" data-tema="claro" aria-labelledby="titulo-claro" class="rounded-cartao bg-fundo p-3 text-texto sm:p-5">
+        <h2 id="titulo-claro" class="mb-4 text-2xl">Tema claro</h2>
+        <Vitrine prefixo="claro" client:load />
+      </section>
+      <section id="vitrine-escuro" data-tema="escuro" aria-labelledby="titulo-escuro" class="rounded-cartao bg-fundo p-3 text-texto sm:p-5">
+        <h2 id="titulo-escuro" class="mb-4 text-2xl">Tema escuro</h2>
+        <Vitrine prefixo="escuro" client:load />
+      </section>
+    </div>
+  </div>
+</Base>

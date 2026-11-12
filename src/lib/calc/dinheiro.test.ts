@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { arredondar, porcentagem, proporcional, parseMoeda, formatarMoeda, formatarPercentual, VALOR_MAXIMO } from './dinheiro';
+import { arredondar, porcentagem, proporcional, parseMoeda, formatarMoeda, formatarPercentual, excedeMaximo, VALOR_MAXIMO } from './dinheiro';
 
 describe('dinheiro', () => {
   it('arredonda metade para cima', () => {
@@ -27,5 +27,16 @@ describe('dinheiro', () => {
     expect(formatarMoeda(500050)).toBe('R$ 5.000,50');
     expect(formatarMoeda(0)).toBe('R$ 0,00');
     expect(formatarPercentual(0.10376)).toBe('10,4%');
+  });
+});
+
+describe('excedeMaximo', () => {
+  it('distingue valor grande demais de texto inválido', () => {
+    expect(excedeMaximo('99999999999')).toBe(true);
+    expect(excedeMaximo('10.000.000,01')).toBe(true);
+    expect(excedeMaximo('99999999999999999999999999')).toBe(true);
+    expect(excedeMaximo('10.000.000,00')).toBe(false);
+    expect(excedeMaximo('abc')).toBe(false);
+    expect(excedeMaximo('')).toBe(false);
   });
 });
