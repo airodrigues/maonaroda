@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { ICONES } from './icones';
 
   interface Props {
@@ -14,6 +15,18 @@
   let { id, rotulo, valor = $bindable(), min, max, erro, ajuda }: Props = $props();
 
   const limitar = (n: number) => Math.min(max, Math.max(min, n));
+
+  // O que foi digitado antes de o JavaScript carregar (celular lento) não se perde na hidratação.
+  let campo: HTMLInputElement | undefined;
+  const digitadoAntes =
+    typeof document === 'undefined' ? '' : ((document.getElementById(id) as HTMLInputElement | null)?.value ?? '');
+  if (digitadoAntes !== '' && digitadoAntes !== String(valor ?? '')) {
+    const digitos = digitadoAntes.replace(/\D/g, '').slice(0, 9);
+    valor = digitos === '' ? null : limitar(Number(digitos));
+  }
+  onMount(() => {
+    if (campo) campo.value = valor === null ? '' : String(valor);
+  });
   const atual = $derived(valor ?? min);
   const descricao = $derived(
     [erro ? `${id}-erro` : '', ajuda ? `${id}-ajuda` : ''].filter(Boolean).join(' ') || undefined,
@@ -46,6 +59,7 @@
       {@html ICONES.menos}
     </button>
     <input
+      bind:this={campo}
       {id}
       type="text"
       inputmode="numeric"

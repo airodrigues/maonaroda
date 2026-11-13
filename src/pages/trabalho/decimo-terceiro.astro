@@ -1,0 +1,13 @@
+---
+import DecimoTerceiro from '../../components/ferramentas/DecimoTerceiro.svelte';
+import { tabelaVigente } from '../../data/legal';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+
+const ferramenta = await ferramentaPorSlug('decimo-terceiro');
+const tabela = tabelaVigente();
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <DecimoTerceiro tabela={tabela} client:load />
+</Ferramenta>

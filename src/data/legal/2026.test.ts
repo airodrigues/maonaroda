@@ -139,3 +139,27 @@ describe('regras de 2026 por verba', () => {
     expect(r.liquido).toBe(375140);
   });
 });
+
+// Exemplos do texto "Como calculamos" de /trabalho/decimo-terceiro/ (contas no próprio texto).
+describe('exemplos da página do 13º', () => {
+  it('R$ 6.000,00, ano inteiro, sem dependentes', () => {
+    const r = calcularDecimoTerceiro({ salario: 600000, meses: 12, dependentes: 0, mediaAdicionais: 0 }, T);
+    expect(r.primeiraParcela).toBe(300000);
+    expect(r.inss.total).toBe(64151);
+    expect(r.irrf.impostoSemReducao).toBe(56485);
+    expect(r.irrf.reducao).toBe(17975);
+    expect(r.irrf.total).toBe(38510);
+    expect(r.segundaParcela).toBe(197339);
+    expect(r.liquidoTotal).toBe(497339);
+  });
+
+  it('R$ 3.000,00, 6 meses', () => {
+    const r = calcularDecimoTerceiro({ salario: 300000, meses: 6, dependentes: 0, mediaAdicionais: 0 }, T);
+    expect(r.bruto).toBe(150000);
+    expect(r.primeiraParcela).toBe(75000);
+    expect(r.inss.total).toBe(11250);
+    expect(r.irrf.total).toBe(0);
+    expect(r.segundaParcela).toBe(63750);
+    expect(r.liquidoTotal).toBe(138750);
+  });
+});

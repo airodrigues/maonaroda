@@ -11,6 +11,7 @@
   import CampoNumero from '../ui/CampoNumero.svelte';
   import CartaoResultado from '../ui/CartaoResultado.svelte';
   import LinhaDetalhe from '../ui/LinhaDetalhe.svelte';
+  import { detalheIrrf, faixaInss, textoReducao } from './textos';
 
   interface Props {
     tabela: TabelaLegal;
@@ -62,15 +63,7 @@
     endereco = location.href;
   });
 
-  const regraReducao = tabela.irrf.reducao;
-  const textoReducao = regraReducao
-    ? `A lei abate até ${formatarMoeda(regraReducao.reducaoMaxima)} do imposto de quem ganha menos de ${formatarMoeda(regraReducao.limiteReducao)}.`
-    : '';
-
   const pct = (fracao: number, casas = 1) => formatarPercentual(fracao, casas);
-  // "9%", não "9,0%"; "7,5%" mantém a casa.
-  const faixaTexto = (aliquota: number, base: Centavos) =>
-    `${pct(aliquota, Math.round(aliquota * 1000) % 10 === 0 ? 0 : 1)} sobre ${formatarMoeda(base)}`;
 
   const textoCopiar = $derived(
     resultado
@@ -142,7 +135,7 @@
           <ul class="grid gap-1 pb-2 pl-3">
             {#each r.inss.faixas as faixa, i (i)}
               <li class="flex justify-between gap-3">
-                <span>{faixaTexto(faixa.aliquota, faixa.base)}</span>
+                <span>{faixaInss(faixa.aliquota, faixa.base)}</span>
                 <span class="valor font-semibold">{formatarMoeda(faixa.valor)}</span>
               </li>
             {/each}
@@ -151,18 +144,16 @@
 
         <LinhaDetalhe
           rotulo="Imposto de Renda"
-          valor={r.irrf.total > 0 ? r.irrf.total : 'isento'}
+          valor={r.irrf.impostoSemReducao === 0 ? 'isento' : r.irrf.total}
           negativo
-          inativa={r.irrf.total === 0}
-          detalhe="Alíquota efetiva de {pct(r.irrf.aliquotaEfetiva)}. Base de {formatarMoeda(r.irrf.base)}, com {r.irrf.metodo === 'simplificado'
-            ? `desconto simplificado de ${formatarMoeda(r.irrf.deducoes)}`
-            : `deduções legais de ${formatarMoeda(r.irrf.deducoes)} (INSS, dependentes e pensão)`}"
+          inativa={r.irrf.impostoSemReducao === 0}
+          detalhe={detalheIrrf(r.irrf, 'INSS, dependentes e pensão')}
         />
         {#if r.irrf.reducao > 0}
           <LinhaDetalhe
             rotulo="Redução de {tabela.ano} no imposto"
             valor={r.irrf.reducao}
-            detalhe="Já abatida do imposto acima, que pela tabela seria {formatarMoeda(r.irrf.impostoSemReducao)}. {textoReducao}"
+            detalhe="Já abatida do imposto acima, que pela tabela seria {formatarMoeda(r.irrf.impostoSemReducao)}. {textoReducao(tabela)}"
           />
         {/if}
         {#if r.pensao > 0}

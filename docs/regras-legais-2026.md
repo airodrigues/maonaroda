@@ -78,6 +78,15 @@ Fontes: [Lei 8.036](https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm) 
 
 O 13º e as férias são tributados em separado do salário do mês. Só entram como dedução os valores ligados à própria verba (INSS dela e dependentes).
 
+### 13º salário: cálculo e prazos
+
+Conferido em 12/11/2026.
+
+- **1/12 por mês de serviço; fração de 15 dias ou mais conta como mês inteiro** — [Lei nº 4.090, de 13/07/1962](https://www.planalto.gov.br/ccivil_03/leis/l4090.htm), art. 1º, §§ 1º e 2º.
+- **Pagamento até 20 de dezembro** — [Lei nº 4.749, de 12/08/1965](https://www.planalto.gov.br/ccivil_03/leis/l4749.htm), art. 1º.
+- **Adiantamento (1ª parcela) entre fevereiro e novembro**, de metade do salário do mês anterior; ou junto com as férias, se o empregado pedir em janeiro — Lei 4.749, art. 2º, *caput* e § 2º. O prazo prático da 1ª parcela é, portanto, 30 de novembro.
+- A 1ª parcela não tem desconto; INSS e IRRF incidem sobre o valor total e saem da 2ª parcela (o motor `decimo-terceiro.ts` segue isso).
+
 ### Incidência de INSS e IRRF (`incidencias`)
 
 | Verba | INSS | IRRF | Base |
