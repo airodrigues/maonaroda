@@ -119,7 +119,22 @@ export function calcularRescisao(e: EntradaRescisao, tabela: TabelaLegal): Resul
   }
 
   if (regra.decimo) {
-    provento('decimoTerceiro', '13º proporcional', 'decimoTerceiro', proporcional(e.salario, avosDecimo(e.admissao, fimProjetado), 12));
+    // O aviso indenizado conta como tempo de serviço e pode terminar no ano seguinte: aí o 13º do ano
+    // da saída fecha em dezembro e começa a contar o do ano novo (Lei 4.090, art. 1º; CLT, art. 487, § 1º).
+    const anoSaida = e.desligamento.slice(0, 4);
+    if (fimProjetado.slice(0, 4) > anoSaida) {
+      const avosAnoSaida = avosDecimo(e.admissao, `${anoSaida}-12-31`);
+      provento('decimoTerceiro', `13º salário de ${anoSaida}`, 'decimoTerceiro', proporcional(e.salario, avosAnoSaida, 12));
+      const avosAnoSeguinte = avosDecimo(e.admissao, fimProjetado);
+      provento(
+        'decimoTerceiroSeguinte',
+        `13º proporcional de ${fimProjetado.slice(0, 4)}`,
+        'decimoTerceiro',
+        proporcional(e.salario, avosAnoSeguinte, 12),
+      );
+    } else {
+      provento('decimoTerceiro', '13º proporcional', 'decimoTerceiro', proporcional(e.salario, avosDecimo(e.admissao, fimProjetado), 12));
+    }
   } else {
     naoSeAplica('decimoTerceiro', '13º proporcional', `Não se recebe 13º proporcional ${regra.nome}.`);
   }

@@ -133,6 +133,11 @@
     endereco = location.href;
   });
 
+  const DETALHES: Record<string, string> = {
+    decimoTerceiro: 'Se você já recebeu a 1ª parcela do 13º deste ano, a empresa desconta esse valor.',
+    decimoTerceiroSeguinte: 'O aviso indenizado conta como tempo de serviço e entrou no ano seguinte.',
+  };
+
   const rotuloVerba = (chave: string, rotulo: string, dias: number) =>
     chave === 'avisoIndenizado' ? `${rotulo} (${dias} dias)` : rotulo;
 
@@ -218,7 +223,11 @@
             {:else if !verba.aplicavel}
               <LinhaDetalhe rotulo={verba.rotulo} valor="não se aplica" inativa detalhe={verba.explicacao} />
             {:else if verba.valor > 0}
-              <LinhaDetalhe rotulo={rotuloVerba(verba.chave, verba.rotulo, r.diasAviso)} valor={verba.valor} />
+              <LinhaDetalhe
+                rotulo={rotuloVerba(verba.chave, verba.rotulo, r.diasAviso)}
+                valor={verba.valor}
+                detalhe={DETALHES[verba.chave]}
+              />
             {:else if verba.valor < 0}
               <LinhaDetalhe rotulo={verba.rotulo} valor={0 - verba.valor} negativo />
             {/if}

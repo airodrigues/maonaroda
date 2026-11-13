@@ -83,3 +83,18 @@ it('valida', () => {
   expect(campos({ motivo: 'justaCausa', aviso: 'indenizado' })).toContain('aviso');
   expect(campos({ motivo: 'semJustaCausa', aviso: 'naoCumprido' })).toContain('aviso');
 });
+it('aviso indenizado que entra no ano seguinte paga o 13º dos dois anos', () => {
+  // 20 anos de casa: aviso de 30 + 3 × 20 = 90 dias; 10/11/2026 + 90 = 08/02/2027.
+  const r = calcularRescisao({ ...base, admissao: '2006-01-02', desligamento: '2026-11-10' }, T);
+  expect(r.fimProjetado).toBe('2027-02-08');
+  expect(verba(r, 'decimoTerceiro')).toMatchObject({ rotulo: '13º salário de 2026', valor: 300000 }); // 12/12
+  expect(verba(r, 'decimoTerceiroSeguinte')).toMatchObject({ rotulo: '13º proporcional de 2027', valor: 25000 }); // jan. → 1/12
+  expect(r.bruto).toBe(
+    r.verbas.filter((v) => v.valor > 0).reduce((s, v) => s + v.valor, 0),
+  );
+});
+it('sem virada de ano não há linha de 13º do ano seguinte', () => {
+  const r = calcularRescisao(base, T);
+  expect(r.verbas.find((v) => v.chave === 'decimoTerceiroSeguinte')).toBeUndefined();
+  expect(verba(r, 'decimoTerceiro').rotulo).toBe('13º proporcional');
+});

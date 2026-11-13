@@ -109,3 +109,13 @@ test('sem rolagem horizontal e com alvos de toque de 44 px', async ({ page }) =>
   );
   expect(pequenos).toEqual([]);
 });
+
+// 20 anos de casa, saída em 10/11/2026: aviso de 90 dias termina em 08/02/2027.
+test('aviso que entra no ano seguinte mostra os dois 13º', async ({ page }) => {
+  await page.goto(`${PAGINA}?salario=3000&admissao=2006-01-02&desligamento=2026-11-10&aviso=indenizado`);
+  await expect(empresa(page)).toContainText('13º salário de 2026');
+  await expect(empresa(page)).toContainText('R$ 3.000,00');
+  await expect(empresa(page)).toContainText('13º proporcional de 2027');
+  await expect(empresa(page)).toContainText('R$ 250,00');
+  await expect(empresa(page)).toContainText('1ª parcela do 13º');
+});

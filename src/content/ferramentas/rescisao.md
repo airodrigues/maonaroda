@@ -52,7 +52,9 @@ A rescisão tem duas partes: o que a empresa paga direto a você (as verbas, com
 - **Férias vencidas:** um salário mais 1/3, se você completou um período de 12 meses e não tirou as férias dele.
 - **Férias proporcionais:** 1/12 do salário por mês do período de férias em andamento, mais 1/3.
 
-O aviso prévio indenizado conta como tempo de serviço: o contrato "termina" no fim do aviso, e isso pode somar avos no 13º e nas férias.
+O aviso prévio indenizado conta como tempo de serviço: o contrato "termina" no fim do aviso, e isso pode somar avos no 13º e nas férias. Se o fim do aviso cai no ano seguinte, aparecem dois 13º: o do ano da saída (contando até dezembro) e o proporcional do ano novo. Os descontos do 13º são calculados sobre a soma dos dois.
+
+Se você já recebeu a 1ª parcela do 13º no ano (ela é paga até 30 de novembro), a empresa desconta esse valor do 13º da rescisão.
 
 ## O que muda em cada motivo
 
