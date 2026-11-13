@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { excedeMaximo, parseMoeda, type Centavos } from '../../lib/calc/dinheiro';
 
   interface Props {
@@ -41,6 +42,11 @@
     if (valor !== null) texto = formatar(valor);
     else if (!acimaDoLimite) texto = '';
   }
+
+  // Quem digitou e saiu do campo antes de o JavaScript carregar também vê o valor formatado.
+  onMount(() => {
+    if (digitadoAntes && document.activeElement?.id !== id) aoSair();
+  });
 </script>
 
 <div class="grid gap-1.5">

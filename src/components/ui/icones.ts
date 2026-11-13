@@ -4,6 +4,7 @@ import check from 'lucide-static/icons/check.svg?raw';
 import copy from 'lucide-static/icons/copy.svg?raw';
 import minus from 'lucide-static/icons/minus.svg?raw';
 import plus from 'lucide-static/icons/plus.svg?raw';
+import search from 'lucide-static/icons/search.svg?raw';
 import share2 from 'lucide-static/icons/share-2.svg?raw';
 
 function preparar(svg: string, tamanho = 20): string {
@@ -24,4 +25,5 @@ export const ICONES = {
   menos: preparar(minus),
   mais: preparar(plus),
   compartilhar: preparar(share2),
+  busca: preparar(search, 24),
 } as const;

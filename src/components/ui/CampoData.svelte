@@ -13,6 +13,11 @@
 
   let { id, rotulo, valor = $bindable(), erro, ajuda, opcional = false }: Props = $props();
 
+  // O que foi digitado antes de o JavaScript carregar (celular lento) não se perde na hidratação.
+  const digitadoAntes =
+    typeof document === 'undefined' ? '' : ((document.getElementById(id) as HTMLInputElement | null)?.value ?? '');
+  if (digitadoAntes && digitadoAntes !== valor) valor = dataValida(digitadoAntes) ? digitadoAntes : null;
+
   const descricao = $derived(
     [erro ? `${id}-erro` : '', ajuda ? `${id}-ajuda` : ''].filter(Boolean).join(' ') || undefined,
   );

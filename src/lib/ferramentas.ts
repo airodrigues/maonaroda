@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { AssuntoSlug } from '../data/assuntos';
+import type { ItemBusca } from './busca';
 
 export type EntradaFerramenta = CollectionEntry<'ferramentas'>;
 
@@ -34,4 +35,14 @@ export async function relacionadas(ferramenta: Ferramenta, n = 3): Promise<Ferra
 
 export function urlFerramenta(f: Pick<Ferramenta, 'assunto' | 'slug'>): string {
   return `/${f.assunto}/${f.slug}/`;
+}
+
+/** A ferramenta como item do índice de busca. */
+export function itemBusca(f: Ferramenta): ItemBusca {
+  return { titulo: f.titulo, descricao: f.descricao, url: urlFerramenta(f), assunto: f.assunto, palavras: f.palavrasChave };
+}
+
+/** Ferramentas publicadas marcadas como destaque ("Mais usadas"). */
+export async function destaques(): Promise<Ferramenta[]> {
+  return (await publicadas()).filter((f) => f.destaque);
 }

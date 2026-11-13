@@ -129,6 +129,7 @@
     --contorno: var(--color-tinta);
     --cartao: var(--color-papel);
     --erro: #a3140c;
+    --realce: #fff3b0;
     color: var(--color-tinta);
   }
 

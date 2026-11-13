@@ -1,0 +1,71 @@
+---
+// Página de um assunto: todas as ferramentas dele, publicadas primeiro. Sem nenhuma publicada,
+// a página existe (o menu aponta para ela) mas fica fora do índice e do sitemap.
+import CartaoFerramenta from '../../components/site/CartaoFerramenta.astro';
+import Icone from '../../components/site/Icone.astro';
+import Trilha from '../../components/site/Trilha.astro';
+import { SITE } from '../../config';
+import { ASSUNTOS, type Assunto } from '../../data/assuntos';
+import Base from '../../layouts/Base.astro';
+import { doAssunto } from '../../lib/ferramentas';
+import { jsonLdTrilha } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return ASSUNTOS.map((assunto) => ({ params: { assunto: assunto.slug }, props: { assunto } }));
+}
+
+interface Props {
+  assunto: Assunto;
+}
+
+const { assunto } = Astro.props;
+const ferramentas = (await doAssunto(assunto.slug)).sort((a, b) => Number(b.publicada) - Number(a.publicada));
+const temPublicada = ferramentas.some((f) => f.publicada);
+const trilha = [
+  { nome: 'Início', url: `${SITE.url}/` },
+  { nome: assunto.nome, url: `${SITE.url}/${assunto.slug}/` },
+];
+---
+
+<Base
+  titulo={assunto.nome}
+  descricao={assunto.descricao}
+  noindex={!temPublicada}
+  jsonLd={[jsonLdTrilha(trilha)]}
+>
+  <div class:list={['sobre-cor border-b-2 border-tinta', assunto.cor]}>
+    <div class="miolo pt-2 pb-8">
+      <Trilha itens={trilha} />
+      <div class="mt-3 flex items-center gap-4">
+        <span class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-campo border-2 border-tinta bg-papel sm:flex">
+          <Icone nome={assunto.icone} tamanho={28} />
+        </span>
+        <h1 class="text-4xl sm:text-5xl">{assunto.nome}</h1>
+      </div>
+      <p class="mt-3 max-w-leitura sm:text-lg">{assunto.intro}</p>
+    </div>
+  </div>
+
+  <div class="miolo py-10">
+    {
+      !temPublicada && (
+        <p class="cartao mb-6 max-w-leitura p-4 font-semibold">
+          As ferramentas deste assunto estão a caminho. Enquanto isso, veja as de{' '}
+          <a href="/trabalho/" class="underline decoration-2 underline-offset-3">
+            Trabalho e CLT
+          </a>
+          .
+        </p>
+      )
+    }
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ferramentas.map((f) => (
+          <li>
+            <CartaoFerramenta ferramenta={f} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
