@@ -1,0 +1,116 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "numberOfRuns": 1,
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/trabalho/index.html",
+        "http://localhost/trabalho/salario-liquido/index.html",
+        "http://localhost/trabalho/decimo-terceiro/index.html",
+        "http://localhost/trabalho/ferias/index.html",
+        "http://localhost/trabalho/rescisao/index.html",
+        "http://localhost/trabalho/salario-liquido/5000/index.html",
+        "http://localhost/sobre/index.html"
+      ],
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox",
+        "blockedUrlPatterns": [
+          "*kaspersky-labs.com*"
+        ]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "geolocation-on-start": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "notification-on-start": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "paste-preventing-inputs": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "image-aspect-ratio": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "image-size-responsive": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "doctype": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "charset": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "deprecations": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "third-party-cookies": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "errors-in-console": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "inspector-issues": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./.lighthouseci/relatorios"
+    }
+  }
+}

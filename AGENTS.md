@@ -22,7 +22,9 @@ Ramo de trabalho: `ciclo-1-fundacao-clt` (saiu de `main` em `0ed8ae4`). Não há
 |---|---|
 | 1 a 9 — esqueleto, motores de cálculo, tabela legal de 2026 | concluídas |
 | 10 — conteúdo, layout base, cabeçalho, rodapé, tema | concluída |
-| 11 a 19 — componentes, páginas das ferramentas, home, SEO, portão de qualidade | ver `git log` e a lista abaixo |
+| 11 a 19 — componentes, as 4 ferramentas, faixas salariais, home, busca, SEO, portão de qualidade | concluídas |
+
+O ciclo 1 está completo no ramo. Falta só o que depende do dono do site (abaixo).
 
 Para saber exatamente onde parou, use `git log --oneline`: há pelo menos um commit por tarefa, com a mensagem que o plano define no último passo de cada tarefa. A primeira tarefa do plano sem commit correspondente é a próxima.
 
@@ -38,7 +40,7 @@ npm run build      # build de produção em dist/
 npm run test:e2e   # build com VITRINE=1 + Playwright em 375, 768 e 1280 px
 ```
 
-Uma tarefa só está pronta com `npm test`, `npm run check` e `npm run test:e2e` verdes.
+Uma tarefa só está pronta com `npm test`, `npm run check` e `npm run test:e2e` verdes. Antes de publicar: `npm run verificar` (tudo isso mais links internos e Lighthouse).
 
 ## Arquitetura
 
@@ -72,12 +74,16 @@ Adicionar uma ferramenta = um motor em `src/lib/calc/`, um componente em `src/co
 - **Terço sobre o abono pecuniário é tributado** (INSS e IRRF) em 2026, seguindo a Receita; o abono em si é isento. Existe a verba `tercoAbonoPecuniario` em `incidencias`.
 - **13º e férias em 2026** aceitam desconto simplificado e a redução da Lei 15.270/2025. No caso das férias, a redução é interpretação (não há texto oficial) — ver seção 5 de `docs/regras-legais-2026.md`.
 - **Tema:** o script embutido no `<head>` de `Base.astro` sempre grava `data-tema` (`claro` ou `escuro`) em `<html>` e a classe `js`. O conteúdo desse script é fixo de propósito, para poder ter hash na CSP.
+- **CSP:** a política estrita (hash de cada script embutido) é gerada pelo Astro numa `<meta>` por página (`security.csp` em `astro.config.mjs`). `public/_headers` só acrescenta `frame-ancestors` e não pode ser mais restritivo nos scripts. Não use `style=""` além do necessário (é liberado só em atributo).
+- **Campos digitados antes do JavaScript:** `CampoMoeda`, `CampoNumero` e `CampoData` leem o valor do DOM na hidratação; não remova (o e2e depende disso em máquina carregada).
+- **Botões de opção e caixa de marcar:** o `<input>` nativo fica transparente por cima da área de 44 px, não `sr-only` (o clique precisa cair nele).
+- **Lighthouse:** boas práticas é conferida auditoria por auditoria, sem `is-on-https`, porque o antivírus desta máquina injeta um script por http (ver `scripts/lighthouse.mjs`).
 - **Menu:** abaixo de 1024 px a navegação fica recolhida atrás do botão "Abrir menu"; sem JavaScript fica sempre aberta. O rodapé não usa `<nav>` (os testes localizam os links por `contentinfo` e `navigation`).
 
 ## Pendências que dependem do dono do site
 
 - Texto de "quem mantém" para `/sobre/`.
-- Criar o repositório no GitHub, conectar ao Cloudflare Pages e apontar o domínio (passo a passo previsto em `docs/publicacao.md`, tarefa 19).
+- Criar o repositório no GitHub, conectar ao Cloudflare Pages e apontar o domínio (passo a passo em `docs/publicacao.md`).
 
 ## Ambiente
 
