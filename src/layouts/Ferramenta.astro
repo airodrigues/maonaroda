@@ -20,9 +20,20 @@ interface Props {
   titulo?: string;
   descricao?: string;
   canonica?: string;
+  /** <title>; padrão: "{titulo da ferramenta} {ano}". */
+  tituloPagina?: string;
+  /** Página derivada da ferramenta (faixa salarial): vira o último item da trilha. */
+  subpagina?: { nome: string };
 }
 
-const { ferramenta, titulo = ferramenta.tituloConversa, descricao = ferramenta.descricao, canonica } = Astro.props;
+const {
+  ferramenta,
+  titulo = ferramenta.tituloConversa,
+  descricao = ferramenta.descricao,
+  canonica,
+  tituloPagina = `${ferramenta.titulo} ${SITE.anoVigente}`,
+  subpagina,
+} = Astro.props;
 
 const assunto = ASSUNTOS.find((a) => a.slug === ferramenta.assunto);
 if (!assunto) throw new Error(`Assunto inexistente: ${ferramenta.assunto}`);
@@ -33,10 +44,12 @@ const faq = ferramenta.faq ?? [];
 const fontes = ferramenta.fontes ?? [];
 const url = new URL(canonica ?? urlFerramenta(ferramenta), SITE.url).href;
 
+const urlDaFerramenta = new URL(urlFerramenta(ferramenta), SITE.url).href;
 const trilha = [
   { nome: 'Início', url: `${SITE.url}/` },
   { nome: assunto.nome, url: `${SITE.url}/${assunto.slug}/` },
-  { nome: ferramenta.titulo, url },
+  { nome: ferramenta.titulo, url: urlDaFerramenta },
+  ...(subpagina ? [{ nome: subpagina.nome, url }] : []),
 ];
 
 const atualizadoEm = ferramenta.atualizadoEm?.toLocaleDateString('pt-BR', {
@@ -47,7 +60,6 @@ const atualizadoEm = ferramenta.atualizadoEm?.toLocaleDateString('pt-BR', {
 });
 
 const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq.length ? [jsonLdFaq(faq)] : [])];
-const tituloPagina = `${ferramenta.titulo} ${SITE.anoVigente}`;
 ---
 
 <Base titulo={tituloPagina} descricao={descricao} canonica={url} jsonLd={jsonLd}>

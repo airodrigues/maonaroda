@@ -1,13 +1,31 @@
 ---
 import SalarioLiquido from '../../../components/ferramentas/SalarioLiquido.svelte';
+import { listarFaixas } from '../../../data/faixas-salariais';
 import { tabelaVigente } from '../../../data/legal';
 import Ferramenta from '../../../layouts/Ferramenta.astro';
 import { ferramentaPorSlug } from '../../../lib/ferramentas';
 
 const ferramenta = await ferramentaPorSlug('salario-liquido');
 const tabela = tabelaVigente();
+const faixas = listarFaixas(tabela);
 ---
 
 <Ferramenta ferramenta={ferramenta}>
   <SalarioLiquido tabela={tabela} client:load />
+
+  <nav slot="extra" aria-labelledby="titulo-faixas">
+    <h2 id="titulo-faixas" class="text-2xl sm:text-3xl">Salário líquido por faixa em {tabela.ano}</h2>
+    <p class="mt-2 text-suave">A conta pronta, com a tabela de descontos e quanto você recebe no ano.</p>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {
+        faixas.map((faixa) => (
+          <li>
+            <a href={`/trabalho/salario-liquido/${faixa.slug}/`} class="botao botao-claro pressionavel">
+              {faixa.rotulo}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </Ferramenta>

@@ -59,6 +59,16 @@
   $effect(() => {
     if (!montado) return;
     const busca = montarBusca({ bruto, dependentes: dependentes || null, pensao, outros }, ESQUEMA);
+    // Numa página de faixa, os valores da própria página não precisam ir para a URL.
+    const daPagina = montarBusca(
+      { bruto: inicial.bruto ?? null, dependentes: inicial.dependentes || null, pensao: inicial.pensao ?? null, outros: inicial.outrosDescontos ?? null },
+      ESQUEMA,
+    );
+    if (busca === daPagina) {
+      history.replaceState(history.state, '', `${location.pathname}${location.hash}`);
+      endereco = location.href;
+      return;
+    }
     history.replaceState(history.state, '', `${location.pathname}${busca}${location.hash}`);
     endereco = location.href;
   });
