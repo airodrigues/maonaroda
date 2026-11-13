@@ -1,0 +1,13 @@
+---
+import Ferias from '../../components/ferramentas/Ferias.svelte';
+import { tabelaVigente } from '../../data/legal';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+
+const ferramenta = await ferramentaPorSlug('ferias');
+const tabela = tabelaVigente();
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <Ferias tabela={tabela} client:load />
+</Ferramenta>

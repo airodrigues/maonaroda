@@ -163,3 +163,22 @@ describe('exemplos da página do 13º', () => {
     expect(r.liquidoTotal).toBe(138750);
   });
 });
+
+// Exemplo do texto "Como calculamos" de /trabalho/ferias/.
+describe('exemplo da página de férias', () => {
+  it('R$ 3.000,00, 20 dias de descanso e 10 vendidos, sem dependentes', () => {
+    const r = calcularFerias(
+      { salario: 300000, dias: 20, diasVendidos: 10, adiantar13: false, dependentes: 0, mediaAdicionais: 0, inicio: null },
+      T,
+    );
+    expect(r.ferias).toBe(200000);
+    expect(r.terco).toBe(66667);
+    expect(r.abono).toBe(100000);
+    expect(r.tercoAbono).toBe(33333);
+    expect(r.inss.total).toBe(24860);
+    expect(r.irrf.metodo).toBe('simplificado');
+    expect(r.irrf.base).toBe(239280);
+    expect(r.irrf.total).toBe(0);
+    expect(r.liquido).toBe(375140);
+  });
+});

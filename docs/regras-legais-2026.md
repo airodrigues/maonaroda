@@ -87,6 +87,15 @@ Conferido em 12/11/2026.
 - **Adiantamento (1ª parcela) entre fevereiro e novembro**, de metade do salário do mês anterior; ou junto com as férias, se o empregado pedir em janeiro — Lei 4.749, art. 2º, *caput* e § 2º. O prazo prático da 1ª parcela é, portanto, 30 de novembro.
 - A 1ª parcela não tem desconto; INSS e IRRF incidem sobre o valor total e saem da 2ª parcela (o motor `decimo-terceiro.ts` segue isso).
 
+### Férias: terço, venda, fracionamento e prazo
+
+Conferido em 12/11/2026 na [CLT (Decreto-Lei nº 5.452/1943)](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm) e na [Constituição](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm).
+
+- **1/3 a mais:** "gozo de férias anuais remuneradas com, pelo menos, um terço a mais do que o salário normal" — Constituição, art. 7º, XVII.
+- **Fracionamento:** com concordância do empregado, até três períodos; um com pelo menos 14 dias corridos e os demais com pelo menos 5 dias corridos cada — CLT, art. 134, § 1º (redação da Lei 13.467/2017). Por isso o motor aceita de 5 a 30 dias.
+- **Venda (abono pecuniário):** o empregado pode converter 1/3 do período em dinheiro, "no valor da remuneração que lhe seria devida nos dias correspondentes" — CLT, art. 143. Com 30 dias de direito, são até 10 dias.
+- **Prazo de pagamento:** férias e abono "até 2 (dois) dias antes do início do respectivo período" — CLT, art. 145.
+
 ### Incidência de INSS e IRRF (`incidencias`)
 
 | Verba | INSS | IRRF | Base |

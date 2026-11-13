@@ -8,9 +8,10 @@
     valor: string | null;
     erro?: string | undefined;
     ajuda?: string | undefined;
+    opcional?: boolean;
   }
 
-  let { id, rotulo, valor = $bindable(), erro, ajuda }: Props = $props();
+  let { id, rotulo, valor = $bindable(), erro, ajuda, opcional = false }: Props = $props();
 
   const descricao = $derived(
     [erro ? `${id}-erro` : '', ajuda ? `${id}-ajuda` : ''].filter(Boolean).join(' ') || undefined,
@@ -23,7 +24,10 @@
 </script>
 
 <div class="grid gap-1.5">
-  <label for={id} class="font-semibold">{rotulo}</label>
+  <label for={id} class="font-semibold">
+    {rotulo}
+    {#if opcional}<span class="font-normal text-suave">(opcional)</span>{/if}
+  </label>
   <input
     {id}
     type="date"
