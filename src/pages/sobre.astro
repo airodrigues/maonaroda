@@ -1,0 +1,37 @@
+---
+import Institucional from '../layouts/Institucional.astro';
+import { SITE } from '../config';
+---
+
+<Institucional
+  titulo="Sobre o Mão na Roda"
+  descricao="Calculadoras grátis para as contas do dia a dia, com a regra explicada e sem cadastro."
+>
+  <p>
+    O Mão na Roda junta calculadoras para as contas que todo mundo precisa fazer de vez em quando: quanto cai na conta
+    no fim do mês, quanto vem de 13º e de férias, o que você recebe ao sair do emprego. A ideia é resolver em poucos
+    segundos e mostrar a conta aberta, linha por linha, para você entender de onde saiu cada número.
+  </p>
+
+  <h2>Como funciona</h2>
+  <ul>
+    <li><strong>Grátis e sem cadastro.</strong> Abriu, usou.</li>
+    <li>
+      <strong>Tudo no seu navegador.</strong> As contas são feitas no seu aparelho. Nada do que você digita é enviado
+      para a gente nem para ninguém.
+    </li>
+    <li>
+      <strong>Regras de {SITE.anoVigente}.</strong> Cada valor legal (INSS, Imposto de Renda, salário mínimo) é
+      conferido na fonte oficial. Veja <a href="/metodologia/">como conferimos as regras</a>.
+    </li>
+  </ul>
+
+  <h2>Quem mantém</h2>
+  <p>O Mão na Roda é um projeto independente.</p>
+
+  <h2>Um aviso importante</h2>
+  <p>
+    Os resultados são estimativas para o caso mais comum. Acordos e convenções coletivas, verbas variáveis e situações
+    especiais podem mudar os valores. Na dúvida, confirme com o RH, o contador ou o sindicato.
+  </p>
+</Institucional>

@@ -1,0 +1,53 @@
+---
+import Institucional from '../layouts/Institucional.astro';
+import { tabelaVigente } from '../data/legal';
+import { formatarData } from '../lib/calc/datas';
+
+const tabela = tabelaVigente();
+---
+
+<Institucional
+  titulo="Como conferimos as regras"
+  descricao={`De onde vêm os valores de ${tabela.ano} usados nas calculadoras e como eles são atualizados.`}
+>
+  <p>
+    Nenhum valor legal é escrito de memória. Cada número usado nas contas (faixas do INSS e do Imposto de Renda,
+    salário mínimo, FGTS) vem de uma fonte oficial, com a data em que foi conferido.
+  </p>
+
+  <h2>Fontes da tabela de {tabela.ano}</h2>
+  <ul>
+    {
+      tabela.fontes.map((fonte) => (
+        <li>
+          <a href={fonte.url} rel="noopener" target="_blank">
+            {fonte.nome}
+            <span class="sr-only"> (abre em nova aba)</span>
+          </a>{' '}
+          — conferida em {formatarData(fonte.conferidoEm)}.
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    Cada calculadora também lista, em "Como calculamos", as leis e as fontes das regras que ela usa (prazos, terço de
+    férias, aviso prévio e outras).
+  </p>
+
+  <h2>Como as contas são testadas</h2>
+  <ul>
+    <li>Todo dinheiro é calculado em centavos inteiros, sem as imprecisões das contas com vírgula do computador.</li>
+    <li>
+      As calculadoras reproduzem, centavo a centavo, exemplos oficiais publicados pela Receita Federal e pelo
+      Ministério da Gestão, além de casos conferidos à mão.
+    </li>
+    <li>Quando a lei não é clara sobre um ponto, a página da calculadora explica a interpretação adotada.</li>
+  </ul>
+
+  <h2>Como a tabela é atualizada</h2>
+  <p>
+    Quando sai uma tabela nova (normalmente em janeiro), os valores são conferidos de novo nas fontes oficiais, os
+    testes com os exemplos oficiais são refeitos e só então o site é atualizado. A data de atualização aparece no fim
+    de cada calculadora.
+  </p>
+</Institucional>

@@ -48,3 +48,9 @@ export function jsonLdOrganizacao() {
     logo: `${SITE.url}/favicon.svg`,
   };
 }
+
+/** Imagem de compartilhamento de uma rota: "/" → "/og/index.png"; "/trabalho/rescisao/" → "/og/trabalho/rescisao.png". */
+export function caminhoOg(rota: string): string {
+  const limpo = rota.replace(/^\/+|\/+$/g, '');
+  return `/og/${limpo || 'index'}.png`;
+}
