@@ -16,7 +16,7 @@ Se o plano e a spec divergirem, vale a spec.
 
 ## Estado atual
 
-Ramo de trabalho: `ciclo-1-fundacao-clt` (saiu de `main` em `0ed8ae4`). Não há repositório remoto.
+Ramo de trabalho: `main`. O ciclo 1 foi feito no ramo `ciclo-1-fundacao-clt` (saiu de `main` em `0ed8ae4`) e juntado ao `main` em 13/11/2026; o ramo foi mantido. Não há repositório remoto.
 
 | Tarefas do plano | Situação |
 |---|---|
@@ -78,6 +78,7 @@ Adicionar uma ferramenta = um motor em `src/lib/calc/`, um componente em `src/co
 - **Campos digitados antes do JavaScript:** `CampoMoeda`, `CampoNumero` e `CampoData` leem o valor do DOM na hidratação; não remova (o e2e depende disso em máquina carregada).
 - **Botões de opção e caixa de marcar:** o `<input>` nativo fica transparente por cima da área de 44 px, não `sr-only` (o clique precisa cair nele).
 - **Lighthouse:** boas práticas é conferida auditoria por auditoria, sem `is-on-https`, porque o antivírus desta máquina injeta um script por http (ver `scripts/lighthouse.mjs`).
+- **Rescisão (decisões do dono do site, 13/11/2026):** saída no último dia do mês, com o mês inteiro trabalhado, é mês fechado (30/30), inclusive em fevereiro; no aviso trabalhado a pessoa trabalha no máximo 30 dias e os dias acrescidos pela Lei 12.506 são aviso indenizado (metade no acordo; nada no pedido de demissão); aviso que termina no ano seguinte paga o 13º dos dois anos. Detalhes na seção 3 de `docs/regras-legais-2026.md`.
 - **Menu:** abaixo de 1024 px a navegação fica recolhida atrás do botão "Abrir menu"; sem JavaScript fica sempre aberta. O rodapé não usa `<nav>` (os testes localizam os links por `contentinfo` e `navigation`).
 
 ## Pendências que dependem do dono do site
