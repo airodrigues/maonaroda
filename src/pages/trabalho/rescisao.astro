@@ -1,0 +1,13 @@
+---
+import Rescisao from '../../components/ferramentas/Rescisao.svelte';
+import { tabelaVigente } from '../../data/legal';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+
+const ferramenta = await ferramentaPorSlug('rescisao');
+const tabela = tabelaVigente();
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <Rescisao tabela={tabela} client:load />
+</Ferramenta>

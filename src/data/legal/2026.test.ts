@@ -4,6 +4,7 @@ import { calcularDecimoTerceiro } from '../../lib/calc/decimo-terceiro';
 import { calcularFerias } from '../../lib/calc/ferias';
 import { calcularInss } from '../../lib/calc/inss';
 import { calcularIrrf } from '../../lib/calc/irrf';
+import { calcularRescisao } from '../../lib/calc/rescisao';
 import { calcularSalarioLiquido } from '../../lib/calc/salario-liquido';
 import { TABELA_2026 as T } from './2026';
 import { TABELAS, tabelaVigente } from './index';
@@ -180,5 +181,37 @@ describe('exemplo da página de férias', () => {
     expect(r.irrf.base).toBe(239280);
     expect(r.irrf.total).toBe(0);
     expect(r.liquido).toBe(375140);
+  });
+});
+
+// Exemplo do texto "Como calculamos" de /trabalho/rescisao/.
+describe('exemplo da página de rescisão', () => {
+  it('sem justa causa, aviso indenizado, R$ 3.000,00, de 01/03/2024 a 15/03/2026', () => {
+    const r = calcularRescisao(
+      {
+        salario: 300000,
+        admissao: '2024-03-01',
+        desligamento: '2026-03-15',
+        motivo: 'semJustaCausa',
+        aviso: 'indenizado',
+        feriasVencidas: false,
+        saldoFgts: 600000,
+        dependentes: 0,
+      },
+      T,
+    );
+    const valor = (chave: string) => r.verbas.find((v) => v.chave === chave)?.valor;
+    expect(r.diasAviso).toBe(36);
+    expect(r.fimProjetado).toBe('2026-04-20');
+    expect(valor('saldoSalario')).toBe(150000);
+    expect(valor('avisoIndenizado')).toBe(360000);
+    expect(valor('decimoTerceiro')).toBe(100000);
+    expect(valor('feriasProporcionais')).toBe(50000);
+    expect(valor('tercoFeriasProporcionais')).toBe(16667);
+    expect(valor('inssSaldo')).toBe(-11250);
+    expect(valor('inssDecimo')).toBe(-7500);
+    expect(r.liquido).toBe(657917);
+    expect(r.fgts).toEqual({ saldo: 600000, estimado: false, multa: 240000, saque: 840000 });
+    expect(r.seguroDesemprego).toBe(true);
   });
 });
