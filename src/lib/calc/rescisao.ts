@@ -25,6 +25,8 @@ export interface LinhaVerba { chave: string; rotulo: string; valor: Centavos; ap
 
 export interface ResultadoRescisao {
   diasAviso: number;
+  /** Dias de aviso pagos como indenização: todos no aviso indenizado; no trabalhado, os que passam de 30. */
+  diasAvisoIndenizado: number;
   /** Fim do contrato contando o aviso indenizado; sem ele, o próprio desligamento. */
   fimProjetado: string;
   verbas: LinhaVerba[];
@@ -84,9 +86,19 @@ export function validarRescisao(e: EntradaRescisao): ErroCampo[] {
 export function calcularRescisao(e: EntradaRescisao, tabela: TabelaLegal): ResultadoRescisao {
   const regra = REGRAS[e.motivo];
   const diasAviso = Math.min(90, 30 + 3 * anosCompletos(e.admissao, e.desligamento));
-  const temAvisoIndenizado = e.aviso === 'indenizado' && regra.avisoIndenizado > 0;
+  // No aviso trabalhado, a pessoa trabalha no máximo 30 dias; os dias da Lei 12.506 que passam disso
+  // são indenizados (Nota Técnica 184/2012 do MTE). Só vale quando a empresa dispensa.
+  const diasAvisoIndenizado =
+    regra.avisoIndenizado === 0
+      ? 0
+      : e.aviso === 'indenizado'
+        ? diasAviso
+        : e.aviso === 'trabalhado'
+          ? Math.max(0, diasAviso - 30)
+          : 0;
+  const temAvisoIndenizado = diasAvisoIndenizado > 0;
   // O aviso indenizado conta como tempo de serviço, por inteiro, inclusive no acordo.
-  const fimProjetado = temAvisoIndenizado ? somarDias(e.desligamento, diasAviso) : e.desligamento;
+  const fimProjetado = temAvisoIndenizado ? somarDias(e.desligamento, diasAvisoIndenizado) : e.desligamento;
 
   const verbas: LinhaVerba[] = [];
   /** Soma por tipo de verba, para aplicar as incidências da tabela. */
@@ -102,11 +114,13 @@ export function calcularRescisao(e: EntradaRescisao, tabela: TabelaLegal): Resul
   // Saldo de salário: dias do mês do desligamento, do dia 1 (ou da admissão) até a saída, no máximo 30.
   const inicioDoMes = `${e.desligamento.slice(0, 8)}01`;
   const primeiroDia = e.admissao > inicioDoMes ? e.admissao : inicioDoMes;
-  const diasNoMes = Math.min(30, Number(e.desligamento.slice(8)) - Number(primeiroDia.slice(8)) + 1);
+  // Mês inteiro trabalhado (do dia 1 ao último dia, inclusive fevereiro) é mês fechado: 30/30.
+  const mesInteiro = primeiroDia === inicioDoMes && somarDias(e.desligamento, 1).endsWith('-01');
+  const diasNoMes = mesInteiro ? 30 : Math.min(30, Number(e.desligamento.slice(8)) - Number(primeiroDia.slice(8)) + 1);
   provento('saldoSalario', 'Saldo de salário', 'saldoSalario', proporcional(e.salario, diasNoMes, 30));
 
   if (temAvisoIndenizado) {
-    const aviso = arredondar(proporcional(e.salario, diasAviso, 30) * regra.avisoIndenizado);
+    const aviso = arredondar(proporcional(e.salario, diasAvisoIndenizado, 30) * regra.avisoIndenizado);
     provento('avisoIndenizado', 'Aviso prévio indenizado', 'avisoIndenizado', aviso);
   } else {
     naoSeAplica(
@@ -200,6 +214,7 @@ export function calcularRescisao(e: EntradaRescisao, tabela: TabelaLegal): Resul
 
   return {
     diasAviso,
+    diasAvisoIndenizado,
     fimProjetado,
     verbas,
     bruto,

@@ -130,6 +130,12 @@ A tabela de motivos do motor (`REGRAS` em `rescisao.ts`) foi conferida e **está
 - **Seguro-desemprego:** só para quem é dispensado sem justa causa — [Lei nº 7.998/1990](https://www.planalto.gov.br/ccivil_03/leis/l7998.htm), art. 3º.
 - **Prazo de pagamento:** até 10 dias depois do fim do contrato — CLT, art. 477, § 6º.
 
+**Decisões do dono do site (13/11/2026)**, com base na CLT, na Lei 12.506/2011, na Nota Técnica nº 184/2012 do MTE e na jurisprudência do TST:
+
+- **Saldo de salário com o mês inteiro trabalhado:** saída no último dia do mês, tendo trabalhado desde o dia 1, é mês fechado (30/30), inclusive em fevereiro (dia 28, ou 29 em ano bissexto), pelo mesmo princípio de quem sai no dia 31. Saída antes do último dia, ou admissão no próprio mês, conta os dias trabalhados ÷ 30.
+- **Aviso prévio trabalhado com mais de 30 dias:** o empregado trabalha no máximo 30 dias; os dias acrescidos pela Lei 12.506/2011 (3 por ano completo) são pagos como aviso prévio indenizado e projetam o contrato para o 13º e as férias proporcionais. Vale na dispensa sem justa causa e no acordo (no acordo, pela metade, como todo aviso indenizado — CLT, art. 484-A). No pedido de demissão o aviso do empregado é de 30 dias e não há dias acrescidos.
+- **Aviso indenizado que termina no ano seguinte:** o 13º do ano da saída conta até dezembro e o do ano novo conta até o fim projetado (Lei 4.090, art. 1º; CLT, art. 487, § 1º). Os descontos do 13º são calculados sobre a soma dos dois.
+
 ## 4. Casos de referência
 
 Os valores abaixo entram como literais em `src/data/legal/2026.test.ts`.

@@ -29,7 +29,7 @@ faq:
   - pergunta: "Em quanto tempo a empresa tem que pagar a rescisão?"
     resposta: "Em até 10 dias depois do fim do contrato, qualquer que seja o motivo da saída."
   - pergunta: "Quantos dias de aviso prévio eu tenho?"
-    resposta: "30 dias, mais 3 dias por ano completo de trabalho na empresa, até o limite de 90 dias. Quem tem 2 anos completos tem 36 dias."
+    resposta: "30 dias, mais 3 dias por ano completo de trabalho na empresa, até o limite de 90 dias. Quem tem 2 anos completos tem 36 dias. Se a empresa pedir para você trabalhar o aviso, são no máximo 30 dias de trabalho; os outros são pagos como indenização."
   - pergunta: "Quem pede demissão recebe o quê?"
     resposta: "Saldo de salário, 13º proporcional, férias vencidas e proporcionais com 1/3. Não recebe multa do FGTS, não saca o FGTS e não tem seguro-desemprego. Se não cumprir o aviso, a empresa pode descontar um salário."
   - pergunta: "Como funciona a demissão por acordo?"
@@ -46,8 +46,8 @@ A rescisão tem duas partes: o que a empresa paga direto a você (as verbas, com
 
 ## As verbas
 
-- **Saldo de salário:** os dias trabalhados no mês da saída (salário ÷ 30 × dias).
-- **Aviso prévio indenizado:** quando a empresa dispensa e não pede que você trabalhe o aviso. São 30 dias mais 3 por ano completo de casa, até 90 dias.
+- **Saldo de salário:** os dias trabalhados no mês da saída (salário ÷ 30 × dias). Quem trabalhou o mês inteiro, do dia 1 ao último dia, recebe o salário cheio, inclusive em fevereiro.
+- **Aviso prévio indenizado:** quando a empresa dispensa e não pede que você trabalhe o aviso. São 30 dias mais 3 por ano completo de casa, até 90 dias. Se o aviso for trabalhado, você trabalha no máximo 30 dias, e os dias que passam disso (por exemplo, 6 dias para quem tem 2 anos de casa) são pagos como aviso indenizado.
 - **13º proporcional:** 1/12 do salário por mês trabalhado no ano. O mês com 15 dias ou mais de trabalho conta inteiro.
 - **Férias vencidas:** um salário mais 1/3, se você completou um período de 12 meses e não tirou as férias dele.
 - **Férias proporcionais:** 1/12 do salário por mês do período de férias em andamento, mais 1/3.

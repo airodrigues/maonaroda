@@ -119,3 +119,17 @@ test('aviso que entra no ano seguinte mostra os dois 13º', async ({ page }) => 
   await expect(empresa(page)).toContainText('R$ 250,00');
   await expect(empresa(page)).toContainText('1ª parcela do 13º');
 });
+
+// 2 anos de casa: aviso de 36 dias, 30 trabalhados e 6 indenizados = R$ 3.000,00 ÷ 30 × 6.
+test('aviso trabalhado indeniza os dias além dos 30', async ({ page }) => {
+  await page.goto(`${PAGINA}?salario=3000&admissao=2024-03-01&desligamento=2026-03-15`);
+  await expect(page.getByRole('radio', { name: 'Trabalhado' })).toBeChecked();
+  await expect(empresa(page)).toContainText('Aviso prévio indenizado (6 dias)');
+  await expect(empresa(page)).toContainText('R$ 600,00');
+  await expect(empresa(page)).toContainText('você trabalha 30 e os outros 6');
+});
+
+test('saída no último dia de fevereiro paga o mês fechado', async ({ page }) => {
+  await page.goto(`${PAGINA}?salario=3000&admissao=2024-03-01&desligamento=2026-02-28&motivo=pedido`);
+  await expect(empresa(page).getByText('Saldo de salário').locator('xpath=../..')).toContainText('R$ 3.000,00');
+});

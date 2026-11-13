@@ -71,7 +71,7 @@ it('desligamento em 29 de fevereiro projeta o aviso sem data inválida', () => {
   const r = calcularRescisao({ ...base, admissao: '2023-02-01', desligamento: '2024-02-29' }, T);
   expect(r.diasAviso).toBe(33);
   expect(r.fimProjetado).toBe('2024-04-02');
-  expect(verba(r, 'saldoSalario').valor).toBe(290000);       // 29/30
+  expect(verba(r, 'saldoSalario').valor).toBe(300000);       // fevereiro inteiro: mês fechado, 30/30
 });
 it('aviso prévio limitado a 90 dias', () =>
   expect(calcularRescisao({ ...base, admissao: '1995-01-01' }, T).diasAviso).toBe(90));
@@ -97,4 +97,35 @@ it('sem virada de ano não há linha de 13º do ano seguinte', () => {
   const r = calcularRescisao(base, T);
   expect(r.verbas.find((v) => v.chave === 'decimoTerceiroSeguinte')).toBeUndefined();
   expect(verba(r, 'decimoTerceiro').rotulo).toBe('13º proporcional');
+});
+
+// Decisões do dono do site em 13/11/2026 (docs/regras-legais-2026.md, seção 3).
+it('saída no último dia de fevereiro, com o mês inteiro trabalhado, é mês fechado', () => {
+  const pedido = { ...base, motivo: 'pedidoDemissao', aviso: 'trabalhado' } as const;
+  expect(verba(calcularRescisao({ ...pedido, desligamento: '2026-02-28' }, T), 'saldoSalario').valor).toBe(300000);
+  expect(verba(calcularRescisao({ ...pedido, desligamento: '2026-02-27' }, T), 'saldoSalario').valor).toBe(270000);
+  // Admitido no meio do mês: o mês não foi inteiro, conta os dias (10 a 28 = 19).
+  expect(
+    verba(calcularRescisao({ ...pedido, admissao: '2026-02-10', desligamento: '2026-02-28' }, T), 'saldoSalario').valor,
+  ).toBe(190000);
+});
+it('aviso trabalhado: até 30 dias trabalhando, os dias além disso são indenizados', () => {
+  // 2 anos: aviso de 36 dias = 30 trabalhados + 6 indenizados.
+  const r = calcularRescisao({ ...base, aviso: 'trabalhado' }, T);
+  expect(r.diasAviso).toBe(36);
+  expect(r.diasAvisoIndenizado).toBe(6);
+  expect(verba(r, 'avisoIndenizado')).toMatchObject({ aplicavel: true, valor: 60000 });
+  expect(r.fimProjetado).toBe('2026-03-21');
+  const acordo = calcularRescisao({ ...base, motivo: 'acordo', aviso: 'trabalhado' }, T);
+  expect(verba(acordo, 'avisoIndenizado').valor).toBe(30000); // metade no acordo
+  const pedido = calcularRescisao({ ...base, motivo: 'pedidoDemissao', aviso: 'trabalhado' }, T);
+  expect(verba(pedido, 'avisoIndenizado').aplicavel).toBe(false);
+  expect(pedido.diasAvisoIndenizado).toBe(0);
+  // Menos de um ano de casa: aviso de 30 dias, nada a indenizar.
+  const curto = calcularRescisao({ ...base, admissao: '2025-06-01', aviso: 'trabalhado' }, T);
+  expect(verba(curto, 'avisoIndenizado').aplicavel).toBe(false);
+  expect(curto.fimProjetado).toBe('2026-03-15');
+});
+it('aviso indenizado inteiro informa os dias indenizados', () => {
+  expect(calcularRescisao(base, T).diasAvisoIndenizado).toBe(36);
 });

@@ -147,7 +147,7 @@
           `Rescisão: ${motivo.rotulo}`,
           ...resultado.verbas
             .filter((v) => v.aplicavel && v.valor !== 0)
-            .map((v) => `${rotuloVerba(v.chave, v.rotulo, resultado.diasAviso)}: ${v.valor < 0 ? '−' : ''}${formatarMoeda(Math.abs(v.valor))}`),
+            .map((v) => `${rotuloVerba(v.chave, v.rotulo, resultado.diasAvisoIndenizado)}: ${v.valor < 0 ? '−' : ''}${formatarMoeda(Math.abs(v.valor))}`),
           `Líquido a receber da empresa: ${formatarMoeda(resultado.liquido)}`,
           `Saldo do FGTS${resultado.fgts.estimado ? ' (estimativa)' : ''}: ${formatarMoeda(resultado.fgts.saldo)}`,
           `Multa do FGTS: ${formatarMoeda(resultado.fgts.multa)}`,
@@ -224,9 +224,11 @@
               <LinhaDetalhe rotulo={verba.rotulo} valor="não se aplica" inativa detalhe={verba.explicacao} />
             {:else if verba.valor > 0}
               <LinhaDetalhe
-                rotulo={rotuloVerba(verba.chave, verba.rotulo, r.diasAviso)}
+                rotulo={rotuloVerba(verba.chave, verba.rotulo, r.diasAvisoIndenizado)}
                 valor={verba.valor}
-                detalhe={DETALHES[verba.chave]}
+                detalhe={verba.chave === 'avisoIndenizado' && aviso.valor === 'trabalhado'
+                  ? `Seu aviso é de ${r.diasAviso} dias: você trabalha 30 e os outros ${r.diasAvisoIndenizado} são pagos como indenização.`
+                  : DETALHES[verba.chave]}
               />
             {:else if verba.valor < 0}
               <LinhaDetalhe rotulo={verba.rotulo} valor={0 - verba.valor} negativo />
