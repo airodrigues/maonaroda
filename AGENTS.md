@@ -16,7 +16,7 @@ Se o plano e a spec divergirem, vale a spec.
 
 ## Estado atual
 
-Ramo de trabalho: `main`. O ciclo 1 foi feito no ramo `ciclo-1-fundacao-clt` (saiu de `main` em `0ed8ae4`) e juntado ao `main` em 13/11/2026; o ramo foi mantido. Não há repositório remoto.
+Ramo de trabalho: `main`. O ciclo 1 foi feito no ramo `ciclo-1-fundacao-clt` (saiu de `main` em `0ed8ae4`) e juntado ao `main` em 13/11/2026; o ramo foi mantido só localmente. Remoto: `origin` = github.com/airodrigues/maonaroda (privado).
 
 | Tarefas do plano | Situação |
 |---|---|
