@@ -6,7 +6,7 @@ Você vai precisar de:
 
 - uma conta no **GitHub** (github.com), onde o código fica guardado;
 - uma conta na **Cloudflare** (cloudflare.com), que publica o site de graça;
-- acesso ao painel onde o domínio **maonaroda.com.br** foi registrado (Registro.br).
+- acesso ao painel onde o domínio **maonarodaweb.com.br** foi registrado (Registro.br).
 
 ---
 
@@ -40,25 +40,25 @@ Você vai precisar de:
 
 Daqui para a frente, todo `git push` para o `main` publica o site sozinho.
 
-## Parte 3 — Apontar o domínio maonaroda.com.br
+## Parte 3 — Apontar o domínio maonarodaweb.com.br
 
 1. No projeto dentro de **Workers & Pages**, abra a aba **Custom domains** → **Set up a custom domain**.
-2. Digite `maonaroda.com.br` e siga as instruções.
-   - A forma mais simples é a Cloudflare cuidar do DNS do domínio. Ela mostra dois **nameservers** (algo como `xxx.ns.cloudflare.com`).
-   - No **Registro.br**, entre no domínio → **DNS** → **Alterar servidores DNS** e troque pelos dois nameservers da Cloudflare.
-3. A troca pode levar algumas horas. Quando terminar, a Cloudflare mostra o domínio como **Active** e o site abre em `https://maonaroda.com.br` (o cadeado do HTTPS é automático).
-4. Repita o passo 1 com `www.maonaroda.com.br`, para quem digitar com "www" também chegar.
+2. Digite `maonarodaweb.com.br` → **Continue** → **Activate domain**.
+   - O DNS deste domínio já está na Cloudflare (servidores `eve` e `felicity.ns.cloudflare.com`, configurados no Registro.br), então ela cria sozinha o registro que liga o domínio ao projeto. Não é preciso mexer no Registro.br.
+   - Se a Cloudflare avisar que já existe um registro para o domínio (de algum uso anterior), aceite substituí-lo.
+3. Em poucos minutos a Cloudflare mostra o domínio como **Active** e o site abre em `https://maonarodaweb.com.br` (o cadeado do HTTPS é automático).
+4. Repita o passo 1 com `www.maonarodaweb.com.br`, para quem digitar com "www" também chegar.
 
 ## Parte 4 — Ligar a medição de acessos (opcional, sem cookies)
 
 1. No painel da Cloudflare, vá em **Analytics & Logs** → **Web Analytics** → **Add a site**.
-2. Informe `maonaroda.com.br`. A Cloudflare mostra um trecho de código com um **token** (uma sequência de letras e números entre aspas, depois de `"token":`). Copie só o token.
+2. Informe `maonarodaweb.com.br`. A Cloudflare mostra um trecho de código com um **token** (uma sequência de letras e números entre aspas, depois de `"token":`). Copie só o token.
 3. No projeto, abra o arquivo `src/config.ts` e acrescente uma linha com o token dentro de `SITE`:
 
    ```ts
    export const SITE: ConfigSite = {
      nome: 'Mão na Roda',
-     url: 'https://maonaroda.com.br',
+     url: 'https://maonarodaweb.com.br',
      anuncios: false,
      anoVigente: 2026,
      analyticsToken: 'COLE-O-TOKEN-AQUI',
@@ -72,7 +72,7 @@ Sem o token, o site não carrega nenhum script de medição.
 ## Parte 5 — Avisar o Google
 
 1. Entre no **Google Search Console** (search.google.com/search-console) com a sua conta Google.
-2. Clique em **Adicionar propriedade** → **Domínio** e digite `maonaroda.com.br`.
+2. Clique em **Adicionar propriedade** → **Domínio** e digite `maonarodaweb.com.br`.
 3. O Google pede para criar um registro **TXT** no DNS. No painel da Cloudflare, abra o domínio → **DNS** → **Add record**, escolha o tipo **TXT**, nome `@`, e cole o valor que o Google mostrou. Salve e volte ao Google para clicar em **Verificar**.
 4. No menu da esquerda, vá em **Sitemaps**, digite `sitemap-index.xml` e clique em **Enviar**.
 

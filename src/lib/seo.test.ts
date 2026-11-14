@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { jsonLdFaq, jsonLdFerramenta, jsonLdOrganizacao, jsonLdTrilha } from './seo';
 
-const URL_SALARIO = 'https://maonaroda.com.br/trabalho/salario-liquido/';
+const URL_SALARIO = 'https://maonarodaweb.com.br/trabalho/salario-liquido/';
 
 describe('dados estruturados', () => {
   it('ferramenta é um WebApplication gratuito em português', () => {
@@ -33,14 +33,14 @@ describe('dados estruturados', () => {
 
   it('trilha numera a partir de 1', () => {
     const dados = jsonLdTrilha([
-      { nome: 'Início', url: 'https://maonaroda.com.br/' },
-      { nome: 'Trabalho e CLT', url: 'https://maonaroda.com.br/trabalho/' },
+      { nome: 'Início', url: 'https://maonarodaweb.com.br/' },
+      { nome: 'Trabalho e CLT', url: 'https://maonarodaweb.com.br/trabalho/' },
     ]);
     expect(dados['@context']).toBe('https://schema.org');
     expect(dados['@type']).toBe('BreadcrumbList');
     expect(dados.itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://maonaroda.com.br/' },
-      { '@type': 'ListItem', position: 2, name: 'Trabalho e CLT', item: 'https://maonaroda.com.br/trabalho/' },
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://maonarodaweb.com.br/' },
+      { '@type': 'ListItem', position: 2, name: 'Trabalho e CLT', item: 'https://maonarodaweb.com.br/trabalho/' },
     ]);
   });
 
@@ -49,7 +49,7 @@ describe('dados estruturados', () => {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: 'Mão na Roda',
-      url: 'https://maonaroda.com.br',
+      url: 'https://maonarodaweb.com.br',
     });
   });
 });

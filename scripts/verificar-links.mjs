@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve('dist');
-const SITE = 'https://maonaroda.com.br';
+const SITE = 'https://maonarodaweb.com.br';
 
 if (!fs.existsSync(DIST)) {
   console.error('Pasta dist/ não encontrada. Rode "npm run build" antes.');

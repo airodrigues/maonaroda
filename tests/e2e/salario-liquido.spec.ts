@@ -50,7 +50,7 @@ test('estrutura da página', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Como calculamos' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Perguntas frequentes' })).toBeVisible();
   expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThanOrEqual(3);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://maonaroda.com.br/trabalho/salario-liquido/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://maonarodaweb.com.br/trabalho/salario-liquido/');
 });
 
 test('computador: resultado ao lado do formulário', async ({ page, viewport }) => {

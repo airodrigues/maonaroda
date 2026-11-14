@@ -7,7 +7,7 @@ import { publicadas, urlFerramenta } from '../../lib/ferramentas';
 import { corDoToken, gerarImagemOg, type DadosOg } from '../../lib/og';
 import { caminhoOg } from '../../lib/seo';
 
-const ENDERECO = 'maonaroda.com.br';
+const ENDERECO = 'maonarodaweb.com.br';
 
 export async function getStaticPaths() {
   const marca = corDoToken('marca');

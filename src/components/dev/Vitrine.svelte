@@ -68,7 +68,7 @@
     <LinhaDetalhe rotulo="Imposto de Renda" valor="isento" inativa />
     <div class="mt-3 flex flex-wrap gap-3">
       <BotaoCopiar texto="Salário líquido: {liquido}" />
-      <BotaoCompartilhar url="https://maonaroda.com.br/dev/componentes/" titulo="Vitrine de componentes" />
+      <BotaoCompartilhar url="https://maonarodaweb.com.br/dev/componentes/" titulo="Vitrine de componentes" />
     </div>
   </CartaoResultado>
 </div>

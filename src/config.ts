@@ -12,7 +12,7 @@ interface ConfigSite {
 
 export const SITE: ConfigSite = {
   nome: 'Mão na Roda',
-  url: 'https://maonaroda.com.br',
+  url: 'https://maonarodaweb.com.br',
   anuncios: false,
   anoVigente: 2026,
 };

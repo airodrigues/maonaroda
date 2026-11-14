@@ -4,7 +4,7 @@ import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE = 'https://maonaroda.com.br';
+const SITE = 'https://maonarodaweb.com.br';
 
 /**
  * Assuntos com pelo menos uma ferramenta publicada, lidos do cabeçalho dos Markdown.

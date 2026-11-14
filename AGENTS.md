@@ -4,7 +4,7 @@ Guia para agentes de IA que forem trabalhar neste repositório.
 
 ## O projeto
 
-`maonaroda.com.br` é um site estático de calculadoras gratuitas para o público brasileiro (salário líquido, 13º, férias, rescisão e, nos próximos ciclos, finanças, documentos e MEI). Não tem backend: tudo é calculado no navegador e nada do que a pessoa digita sai dele.
+`maonarodaweb.com.br` é um site estático de calculadoras gratuitas para o público brasileiro (salário líquido, 13º, férias, rescisão e, nos próximos ciclos, finanças, documentos e MEI). Não tem backend: tudo é calculado no navegador e nada do que a pessoa digita sai dele.
 
 Leia antes de mexer:
 

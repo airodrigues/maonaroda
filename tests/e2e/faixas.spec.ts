@@ -17,7 +17,7 @@ test('página de R$ 5.000 vem pronta', async ({ page }) => {
   await expect(ano).toContainText('Férias');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://maonaroda.com.br/trabalho/salario-liquido/5000/',
+    'https://maonarodaweb.com.br/trabalho/salario-liquido/5000/',
   );
   const titulo5000 = await page.title();
   await page.goto('/trabalho/salario-liquido/3000/');

@@ -43,7 +43,7 @@ test('estrutura da página', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Como calculamos' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Perguntas frequentes' })).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://maonaroda.com.br/trabalho/decimo-terceiro/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://maonarodaweb.com.br/trabalho/decimo-terceiro/');
 });
 
 test('sem rolagem horizontal e com alvos de toque de 44 px', async ({ page }) => {

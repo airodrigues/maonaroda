@@ -4,9 +4,9 @@ test('sitemap só com páginas indexáveis', async ({ request }) => {
   const indice = await request.get('/sitemap-index.xml');
   expect(indice.status()).toBe(200);
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
-  expect(sitemap).toContain('https://maonaroda.com.br/trabalho/rescisao/');
-  expect(sitemap).toContain('https://maonaroda.com.br/trabalho/salario-liquido/5000/');
-  expect(sitemap).toContain('https://maonaroda.com.br/trabalho/');
+  expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/rescisao/');
+  expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/salario-liquido/5000/');
+  expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/');
   expect(sitemap).not.toContain('/mei/');
   expect(sitemap).not.toContain('/dev/');
   expect(sitemap).not.toContain('/404');
@@ -14,7 +14,7 @@ test('sitemap só com páginas indexáveis', async ({ request }) => {
 
 test('robots.txt aponta o sitemap', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toContain('Sitemap: https://maonaroda.com.br/sitemap-index.xml');
+  expect(robots).toContain('Sitemap: https://maonarodaweb.com.br/sitemap-index.xml');
 });
 
 test('ferramenta tem Open Graph com imagem própria', async ({ page, request }) => {
@@ -22,7 +22,7 @@ test('ferramenta tem Open Graph com imagem própria', async ({ page, request }) 
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   const imagem = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(imagem).toMatch(/^https:\/\/maonaroda\.com\.br\/og\/.+\.png$/);
+  expect(imagem).toMatch(/^https:\/\/maonarodaweb.com.br\/og\/.+\.png$/);
   const resposta = await request.get(new URL(imagem!).pathname);
   expect(resposta.status()).toBe(200);
   expect(resposta.headers()['content-type']).toMatch(/^image\/png/);
