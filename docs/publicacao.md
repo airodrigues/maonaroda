@@ -19,8 +19,6 @@ Você vai precisar de:
 5. No computador, abra o terminal na pasta do projeto e rode, um por vez (troque o endereço pelo que você copiou):
 
    ```
-   git checkout main
-   git merge ciclo-1-fundacao-clt
    git remote add origin https://github.com/SEU-USUARIO/maonaroda.git
    git push -u origin main
    ```
@@ -90,7 +88,3 @@ Os valores de INSS, Imposto de Renda e salário mínimo mudam quase todo ano. Pa
 4. Crie `docs/regras-legais-2027.md` com as tabelas, as fontes e casos conferidos à mão, como no de 2026, e acrescente esses casos aos testes.
 5. Mude `anoVigente` para `2027` em `src/config.ts` e revise os textos de "Como calculamos" em `src/content/ferramentas/`.
 6. Rode `npm run verificar`. Só publique (`git push`) quando tudo passar.
-
-## Pendência
-
-- A página **Sobre** (`src/pages/sobre.astro`, seção "Quem mantém") está com um texto provisório: "O Mão na Roda é um projeto independente." Troque pelo texto que você quiser sobre quem mantém o site.

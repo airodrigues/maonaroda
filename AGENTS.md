@@ -83,7 +83,6 @@ Adicionar uma ferramenta = um motor em `src/lib/calc/`, um componente em `src/co
 
 ## Pendências que dependem do dono do site
 
-- Texto de "quem mantém" para `/sobre/`.
 - Criar o repositório no GitHub, conectar ao Cloudflare Pages e apontar o domínio (passo a passo em `docs/publicacao.md`).
 
 ## Ambiente
