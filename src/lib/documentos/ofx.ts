@@ -107,13 +107,23 @@ export function lerOfx(s: string): Grupo[] {
   const falha = 'OFX incompleto ou incompatível. Use um extrato de conta ou cartão com lançamentos.';
   if (!/<OFX\s*>/i.test(s) || !/<\/OFX>\s*$/i.test(s) || /<!DOCTYPE|<!ENTITY|<INVSTMTRS/i.test(s))
     throw Error(falha);
+  // Impede que texto no CDATA seja confundido com outro lançamento.
+  s = s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, v: string) =>
+    v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
+  );
+  if (s.includes('<![CDATA[')) throw Error(falha);
   const grupos: Grupo[] = [];
   let total = 0;
   for (const m of s.matchAll(/<(CCSTMTRS|STMTRS)\s*>([\s\S]*?)<\/\1>/gi)) {
     const bloco = m[2]!;
     const moeda = campo(bloco, 'CURDEF').toUpperCase();
     const conta = campo(bloco, 'ACCTID');
-    if (!/^[A-Z]{3}$/.test(moeda) || !conta || conta.length > 256 || !/<\/BANKTRANLIST>/i.test(bloco))
+    if (
+      !/^[A-Z]{3}$/.test(moeda) ||
+      !conta ||
+      conta.length > 256 ||
+      !/<BANKTRANLIST\s*>[\s\S]*<\/BANKTRANLIST>/i.test(bloco)
+    )
       throw Error(falha);
     const grupo: Grupo = {
       conta: [m[1]!.toUpperCase() === 'STMTRS' ? 'Conta' : 'Cartão', campo(bloco, 'BANKID'), conta]

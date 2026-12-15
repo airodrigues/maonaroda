@@ -91,3 +91,28 @@ it('cartão XML', () =>
       '<OFX><CCSTMTRS><CURDEF>USD</CURDEF><CCACCTFROM><ACCTID>123</ACCTID></CCACCTFROM><BANKTRANLIST><STMTTRN><TRNAMT>0.10</TRNAMT><DTPOSTED>20260301</DTPOSTED><NAME>A &amp; B</NAME></STMTTRN></BANKTRANLIST></CCSTMTRS></OFX>',
     )[0]?.entradas,
   ).toBe(10));
+it('MS aceita prefixo 50, CE restringe ao CGF 06 ou 07', () => {
+  expect(validar(ie, '500000018', 'MS')).toBe(true);
+  expect(validar(ie, '240000048', 'CE')).toBe(false);
+});
+it('recusa erros de estrutura do extrato', () => {
+  expect(() => lerOfx(extrato.replace('<BANKTRANLIST>', ''))).toThrow();
+  expect(() => lerOfx(extrato.replace('20261215', '20260230'))).toThrow();
+  expect(() => lerOfx(extrato.replace('<MEMO>Café', '<MEMO><![CDATA[Café]]>'))).not.toThrow();
+  expect(lerOfx(extrato.replace('<MEMO>Café', '<MEMO><![CDATA[Café]]>'))[0]?.itens[0]?.descricao).toBe(
+    'Café',
+  );
+});
+it('separa contas e moedas e reconcilia débitos e créditos', () => {
+  const segundo = extrato.replace('0001', '0002').replace('BRL', 'USD').replace('-18.51', '+20.02');
+  const grupos = lerOfx(extrato.replace('</OFX>', segundo.slice(5)));
+  expect(grupos.map((g) => [g.moeda, g.entradas - g.saidas])).toEqual([
+    ['BRL', -3702],
+    ['USD', 151],
+  ]);
+});
+it('rejeita quantidade fora do limite e chave com DV alterado', () => {
+  expect(() => gerar('cpf', 1001)).toThrow();
+  expect(() => gerar('cnpj', 0)).toThrow();
+  expect(() => lerChave('35261212ABC34501DE35570010000000011000000009')).toThrow();
+});
