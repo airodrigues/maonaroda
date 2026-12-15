@@ -30,19 +30,14 @@ test('home: sem resultado sugere as mais usadas', async ({ page }) => {
   await expect(page.getByRole('listbox').getByRole('option')).not.toHaveCount(0);
 });
 
-test('home: mais usadas e por assunto', async ({ page }) => {
+test('home: visual E por padrão e acesso às quatro calculadoras', async ({ page }) => {
   await page.goto('/');
-  const maisUsadas = page.getByRole('region', { name: 'Mais usadas' });
-  const cartoes = maisUsadas.getByRole('link');
-  await expect(cartoes).toHaveCount(3);
-  const [primeiro, segundo] = [await cartoes.nth(0).boundingBox(), await cartoes.nth(1).boundingBox()];
-  expect(primeiro!.width * primeiro!.height).toBeGreaterThan(segundo!.width * segundo!.height);
-
-  const assuntos = page.getByRole('region', { name: 'Por assunto' });
-  await expect(assuntos.getByRole('link')).toHaveCount(4);
-  await expect(assuntos.getByRole('link', { name: /Trabalho e CLT/ })).toContainText('4 ferramentas');
+  await expect(page.locator('html')).toHaveAttribute('data-visual', 'e');
+  const ferramentas = page.getByRole('region', { name: 'Trabalho e CLT' });
+  for (const slug of ['salario-liquido', 'decimo-terceiro', 'ferias', 'rescisao']) {
+    await expect(ferramentas.locator(`a[href="/trabalho/${slug}/"]`)).toBeVisible();
+  }
 });
-
 test('página de assunto com ferramentas publicadas', async ({ page }) => {
   await page.goto('/trabalho/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trabalho e CLT');

@@ -88,3 +88,14 @@ Os valores de INSS, Imposto de Renda e salário mínimo mudam quase todo ano. Pa
 4. Crie `docs/regras-legais-2027.md` com as tabelas, as fontes e casos conferidos à mão, como no de 2026, e acrescente esses casos aos testes.
 5. Mude `anoVigente` para `2027` em `src/config.ts` e revise os textos de "Como calculamos" em `src/content/ferramentas/`.
 6. Rode `npm run verificar`. Só publique (`git push`) quando tudo passar.
+
+## Painel de aparência
+
+A publicação do site com administração requer Cloudflare Pages Functions na raiz do repositório. Antes de publicar, configure o ambiente de produção do projeto Pages.
+
+1. Vincule um namespace Workers KV exclusivo com o nome `VISUAL`. Use outro namespace para testes.
+2. Adicione o segredo `SENHA_ADMIN` com uma senha aleatória exclusiva de pelo menos 24 caracteres ASCII imprimíveis sem espaços. Guarde-a no gerenciador de senhas. A ausência do vínculo ou de uma senha válida bloqueia o painel.
+3. Após autorização e implantação, abra `/admin/` via HTTPS. Entre com o usuário `admin` e o segredo acima na janela de login do navegador. Abra uma prévia, marque a opção e clique em **Salvar escolha**. A atualização se propaga pelo KV e pode levar alguns minutos. Confira a página inicial em uma janela privada. Para voltar ao visual anterior, selecione-o novamente.
+4. Para testar localmente, use uma senha diferente em `.dev.vars` na raiz, no formato `SENHA_ADMIN=...`. Rode `npm run build` e `npx wrangler pages dev dist --kv VISUAL --ip 127.0.0.1 --port 8788 --compatibility-date 2025-09-01`. Acesse http://127.0.0.1:8788/admin/. O servidor Astro isolado exibe a versão E. Teste a função com `node --test tests/painel.mjs`.
+
+Referências da Cloudflare para [vínculos do Pages](https://developers.cloudflare.com/pages/functions/bindings/) e [autenticação HTTP](https://developers.cloudflare.com/workers/examples/basic-auth/).

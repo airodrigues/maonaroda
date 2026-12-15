@@ -1,120 +1,58 @@
 ---
+import '../styles/inicio.css';
 import Busca from '../components/site/Busca.svelte';
-import CartaoFerramenta from '../components/site/CartaoFerramenta.astro';
 import Icone from '../components/site/Icone.astro';
 import { SITE } from '../config';
-import { ASSUNTOS } from '../data/assuntos';
 import Base from '../layouts/Base.astro';
-import { destaques, itemBusca, publicadas, urlFerramenta } from '../lib/ferramentas';
+import { destaques, itemBusca, doAssunto, urlFerramenta } from '../lib/ferramentas';
 import { jsonLdOrganizacao } from '../lib/seo';
 
 const maisUsadas = await destaques();
-const todasPublicadas = await publicadas();
-// "Calculadora de salário líquido" vira "Salário líquido".
-const atalho = (titulo: string) => {
-  const curto = titulo.replace(/^Calculadora de /, '');
-  return curto.charAt(0).toUpperCase() + curto.slice(1);
+const ferramentas = (await doAssunto('trabalho')).filter((f) => f.publicada);
+const atalhos: Record<string, [string, string]> = {
+  'salario-liquido': ['Salário líquido', 'Veja quanto cai na conta após os descontos.'],
+  'decimo-terceiro': ['13º salário', 'Confira o valor de cada parcela.'],
+  ferias: ['Férias', 'Calcule o valor das férias com o adicional de um terço.'],
+  rescisao: ['Rescisão', 'Entenda o que você recebe na saída do emprego.'],
 };
-const contagem = (slug: string) => todasPublicadas.filter((f) => f.assunto === slug).length;
-
-const confianca = [
-  { icone: 'circle-check', titulo: 'Grátis', texto: 'Todas as ferramentas, sem pegadinha.' },
-  { icone: 'user-x', titulo: 'Sem cadastro', texto: 'Abriu, usou. Nada de e-mail ou senha.' },
-  { icone: 'lock', titulo: 'Seus dados ficam com você', texto: 'A conta é feita no seu navegador. Nada é enviado.' },
-  { icone: 'refresh-cw', titulo: `Regras de ${SITE.anoVigente}`, texto: 'Tabelas conferidas nas fontes oficiais.' },
-];
 ---
-
 <Base
   titulo={`${SITE.nome}: calculadoras grátis de salário, 13º, férias e rescisão`}
   descricao="Calculadoras grátis e sem cadastro para o dia a dia: salário líquido, 13º, férias e rescisão com as regras de 2026 e a conta explicada."
   jsonLd={[jsonLdOrganizacao()]}
 >
-  <section class="sobre-cor border-b-2 border-tinta bg-marca">
-    <div class="miolo grid gap-6 py-10 sm:py-14">
-      <div>
-        <h1 class="text-4xl sm:text-6xl">Resolva a burocracia em 10 segundos.</h1>
-        <p class="mt-3 text-lg sm:text-xl">Calculadoras e geradores grátis, sem cadastro.</p>
-      </div>
-      <div class="max-w-2xl">
-        <Busca id="busca" destaques={maisUsadas.map(itemBusca)} client:load />
-        <p class="mt-4 text-sm font-semibold">Mais buscadas:</p>
-        <ul class="mt-2 flex flex-wrap gap-2">
-          {
-            maisUsadas.map((f) => (
-              <li>
-                <a href={urlFerramenta(f)} class="botao botao-claro pressionavel">
-                  {atalho(f.titulo)}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+  <div class="inicio">
+    <div class="chamada">
+      <h1>
+        <span class="baia">Contas simples,<br /><em>vida mais leve.</em></span>
+        <span class="miniaturas">Qual é a <br />conta <br /><em>de hoje?</em></span>
+        <span class="poster">Faça as contas<em>.</em></span>
+      </h1>
+      <p class="baia">Calculadoras gratuitas e sem cadastro.</p>
+      <p class="miniaturas">Escolha uma calculadora e veja o resultado na hora. É grátis!</p>
+      <div class="pesquisa"><Busca id="busca" destaques={maisUsadas.map(itemBusca)} client:load /></div>
     </div>
-  </section>
-
-  <div class="miolo grid gap-14 py-10 sm:py-14">
-    <section aria-labelledby="titulo-mais-usadas">
-      <h2 id="titulo-mais-usadas" class="text-3xl sm:text-4xl">Mais usadas</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          maisUsadas.map((f, i) => (
-            <li class:list={[i === 0 && 'sm:col-span-2 lg:col-span-1 lg:row-span-2 [&>a]:min-h-64']}>
-              <CartaoFerramenta ferramenta={f} grande={i === 0} />
-            </li>
-          ))
-        }
-      </ul>
+    <div class="arte" aria-hidden="true"></div>
+    <section aria-label="Trabalho e CLT" class="ferramentas">
+      <div class="categoria">
+        <h2>Trabalho e CLT</h2>
+        <span>Regras de {SITE.anoVigente}</span>
+      </div>
+      {ferramentas.map((f) => {
+        const [nome, resumo] = atalhos[f.slug] ?? [f.titulo, f.descricao];
+        return (
+          <a href={urlFerramenta(f)} data-ferramenta={f.slug}>
+            <i><Icone nome={f.icone} tamanho={25} /></i>
+            <div><h3>{nome}</h3><p>{resumo}</p></div>
+            <span><Icone nome="arrow-up-right" /></span>
+          </a>
+        );
+      })}
     </section>
-
-    <section aria-labelledby="titulo-assuntos">
-      <h2 id="titulo-assuntos" class="text-3xl sm:text-4xl">Por assunto</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-        {
-          ASSUNTOS.map((assunto) => {
-            const n = contagem(assunto.slug);
-            return (
-              <li>
-                <a
-                  href={`/${assunto.slug}/`}
-                  class:list={['cartao pressionavel sobre-cor flex h-full flex-col gap-2 p-5', assunto.cor]}
-                >
-                  <span class="flex items-center justify-between gap-3">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-campo border-2 border-tinta bg-papel">
-                      <Icone nome={assunto.icone} tamanho={22} />
-                    </span>
-                    <span class="rounded-full border-2 border-tinta bg-papel px-2.5 py-0.5 text-sm font-bold">
-                      {n > 0 ? `${n} ${n === 1 ? 'ferramenta' : 'ferramentas'}` : 'em breve'}
-                    </span>
-                  </span>
-                  <span class="font-titulo text-2xl font-extrabold">{assunto.nome}</span>
-                  <span>{assunto.descricao}</span>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </section>
-
-    <section aria-labelledby="titulo-confianca" class="cartao p-5 sm:p-8">
-      <h2 id="titulo-confianca" class="sr-only">Por que usar o Mão na Roda</h2>
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          confianca.map((item) => (
-            <li class="flex gap-3">
-              <span class="sobre-cor flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-tinta bg-marca">
-                <Icone nome={item.icone} tamanho={22} />
-              </span>
-              <span>
-                <span class="block font-bold">{item.titulo}</span>
-                <span class="text-sm text-suave">{item.texto}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+    <div class="garantias">
+      <span><Icone nome="user-round-check" tamanho={18} />Sem cadastro</span>
+      <span><Icone nome="shield-check" tamanho={18} />Dados só no seu navegador</span>
+      <span><Icone nome="calendar-check" tamanho={18} />Regras de {SITE.anoVigente}</span>
+    </div>
   </div>
 </Base>
