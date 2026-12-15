@@ -19,6 +19,15 @@
         "http://localhost/mei/recibo/index.html",
         "http://localhost/mei/link-whatsapp/index.html",
         "http://localhost/mei/retencao-de-impostos/index.html",
+        "http://localhost/financas/index.html",
+        "http://localhost/financas/alcool-ou-gasolina/index.html",
+        "http://localhost/financas/porcentagem/index.html",
+        "http://localhost/financas/juros-compostos/index.html",
+        "http://localhost/financas/financiamento/index.html",
+        "http://localhost/financas/consumo-de-energia/index.html",
+        "http://localhost/financas/dias-uteis/index.html",
+        "http://localhost/financas/reajuste-de-aluguel/index.html",
+        "http://localhost/financas/churrasco/index.html",
         "http://localhost/sobre/index.html"
       ],
       "settings": {

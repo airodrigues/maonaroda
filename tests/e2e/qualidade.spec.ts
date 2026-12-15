@@ -5,7 +5,9 @@ import { test, expect } from '@playwright/test';
 const PAGINAS = [
   { nome: 'home', caminho: '/' },
   { nome: 'assunto', caminho: '/trabalho/' },
-  { nome: 'assunto sem ferramenta', caminho: '/financas/' },
+  { nome: 'assunto sem ferramenta', caminho: '/documentos/' },
+  { nome: 'Finanças', caminho: '/financas/' },
+  ...['alcool-ou-gasolina', 'porcentagem', 'juros-compostos', 'financiamento', 'consumo-de-energia', 'dias-uteis', 'reajuste-de-aluguel', 'churrasco'].map(nome => ({nome, caminho: `/financas/${nome}/`})),
   { nome: 'MEI', caminho: '/mei/' },
   ...['precificacao', 'limite-mei', 'custo-de-funcionario', 'qr-code-pix', 'recibo', 'link-whatsapp', 'retencao-de-impostos'].map(nome => ({nome, caminho: `/mei/${nome}/`})),
   { nome: 'salário líquido', caminho: '/trabalho/salario-liquido/?bruto=6000&dependentes=1&pensao=300&outros=150' },

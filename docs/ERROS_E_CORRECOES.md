@@ -11,3 +11,7 @@ A trilha de navegação em preço de venda e link de WhatsApp alternava entre um
 ## Imagem principal na opção E
 
 A auditoria em celular identificou as miniaturas como o maior elemento visível, com renderização em 3,4 segundos em uma das execuções. O arquivo de 221 KB foi regenerado a partir da imagem original da galeria, em WebP de 680 px e 76 KB. Conferir o desempenho da home em cada atualização das imagens.
+
+## Testes de navegador no Windows
+
+Durante os testes de Finanças, o preview do Astro estava vinculado a `::1` e houve recusas de conexão com `localhost` em páginas diferentes. Os cinco casos passaram ao fixar `127.0.0.1` no preview e no Playwright. A verificação de requisições externas agora compara a origem completa configurada, incluindo porta. Se ocorrer falha de carregamento, conferir primeiro o endereço do servidor e as requisições do navegador.
