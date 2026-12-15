@@ -1,0 +1,14 @@
+---
+import Energia from '../../components/financas/Energia.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('consumo-de-energia');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Energia client:load />
+  </div>
+</Ferramenta>

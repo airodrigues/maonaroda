@@ -52,6 +52,10 @@ export const ASSUNTOS: Assunto[] = [
   },
 ];
 
+export function usaCatalogo(caminho: string): boolean {
+  return caminho.startsWith('/mei/') || caminho.startsWith('/financas/');
+}
+
 export function assuntoPorSlug(slug: string): Assunto | undefined {
   return ASSUNTOS.find((a) => a.slug === slug);
 }

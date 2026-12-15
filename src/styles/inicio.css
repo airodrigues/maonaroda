@@ -544,19 +544,23 @@
   border-radius: 0;
 }
 @media (min-width: 640px) {
-  .catalogo-mei li:last-child {
+  .catalogo-mei:not(.catalogo-financas) li:last-child {
     grid-column: 1/-1;
   }
-  .catalogo-mei li:last-child a {
+  .catalogo-mei:not(.catalogo-financas) li:last-child a {
     display: grid;
     grid-template-columns: 140px 1fr;
     align-content: center;
     align-items: center;
   }
-  .catalogo-mei li:last-child a div {
+  .catalogo-mei:not(.catalogo-financas) li:last-child a div {
     grid-row: span 2;
   }
-  .catalogo-mei li:last-child svg {
+  .catalogo-mei:not(.catalogo-financas) li:last-child svg {
     display: none;
   }
 }
+
+.catalogo-financas li:nth-child(8) { --tom:#ffbeac }
+.catalogo-financas h2 {font-size:clamp(1.25rem,1.65vw,1.5rem)}
+.catalogo-financas img {width:110px;height:110px}

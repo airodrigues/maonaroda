@@ -1,0 +1,14 @@
+---
+import Churrasco from '../../components/financas/Churrasco.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('churrasco');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Churrasco client:load />
+  </div>
+</Ferramenta>

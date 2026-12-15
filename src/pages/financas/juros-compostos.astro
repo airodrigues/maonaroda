@@ -1,0 +1,14 @@
+---
+import Juros from '../../components/financas/Juros.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('juros-compostos');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Juros client:load />
+  </div>
+</Ferramenta>

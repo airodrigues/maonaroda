@@ -48,7 +48,7 @@
   <small>Some todas as vendas e serviços de cada mês. Campos vazios valem zero.</small>
   <div class="meses">
     {#each meses as mes, i}{#if i >= abertura}
-        <Campo rotulo={mes + ' (R$)'} tipo="moeda" bind:valor={receitas[i]} />
+        <Campo rotulo={mes + ' (R$)'} tipo="moeda" bind:valor={() => receitas[i] ?? '', (valor) => (receitas[i] = valor)} />
       {/if}{/each}
   </div>
 </div>

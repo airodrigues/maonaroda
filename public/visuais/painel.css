@@ -83,3 +83,41 @@ button {
   font-weight: 700;
   margin-bottom: 20px;
 }
+
+.indices {
+  padding-bottom: 40px;
+  align-items: start;
+}
+.indice {
+  display: grid;
+  gap: 14px;
+  border: 1px solid #ded9fa;
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+.indice h3,
+.indice button {
+  margin: 0;
+}
+.indice label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.indice input {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid #756e93;
+  border-radius: 8px;
+}
+.indice summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.indice a {
+  display: flex;
+}

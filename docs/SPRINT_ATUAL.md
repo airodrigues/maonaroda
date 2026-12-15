@@ -1,8 +1,15 @@
 # Sprint atual • Finanças do dia a dia
 
-Em 15/12/2026 foi concluído o [levantamento das oito ferramentas](FINANCAS.md). A etapa cobriu a leitura do código, os requisitos, as fontes e os critérios de aceite. Implementação, testes e publicação estão pendentes.
+O proprietário aprovou as [oito ferramentas](FINANCAS.md), o [editor de índices](publicacao.md#painel-de-índices), o merge em `main` e a publicação após aprovação da suíte em 15/12/2026. A configuração inicial é E.
 
-Após confirmar o escopo dos índices e das simulações financeiras, começar por porcentagem, combustíveis, energia e churrasco.
+## Verificações antes de publicar
+
+- `npm run verificar` aprovado. Astro sem erros, 153 testes de unidade e 371 de navegador aprovados. Quatro testes pulados por resolução. Build com 57 páginas e 2.565 links internos verificados.
+- Lighthouse aprovado nas 25 URLs. Catálogo de Finanças e oito ferramentas com 100 em desempenho, acessibilidade e SEO.
+- Testes independentes do painel e dos índices aprovados. Teste de edição do IPCA no KV local, leitura por outra sessão e restauração do valor. Verificação adicional do Svelte com zero erros e 11 avisos em componentes anteriores.
+- Conferidos os layouts D, F e E nas larguras 375, 412, 768 e 1280 px. Arquivos Excel e PDF verificados para aplicação de 36 meses e financiamento de 360 parcelas.
+
+Após o deploy, conferir o commit na Cloudflare, login do painel, cinco indicadores, nove URLs no sitemap e as simulações públicas. A manutenção das taxas de referência é manual.
 
 ## Histórico • MEI e negócios
 

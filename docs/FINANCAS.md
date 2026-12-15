@@ -1,8 +1,8 @@
-# Finanças do dia a dia • Levantamento
+# Finanças do dia a dia
 
-Base analisada em 15/12/2026, commit `f13964e`. As oito entradas da [coleção](../src/content/ferramentas/) têm `publicada: false`. Faltam rotas, interfaces, motores e testes. O [ciclo 3](superpowers/specs/2026-11-10-maonaroda-fundacao-clt-design.md) prevê tarifa informada pelo usuário e uma única fonte local de índices com edição na tela.
+As oito [páginas Astro](../src/pages/financas/) ligam a [coleção](../src/content/ferramentas/) aos [componentes Svelte](../src/components/financas/) e [motores](../src/lib/financas/). O [ciclo 3](superpowers/specs/2026-11-10-maonaroda-fundacao-clt-design.md) prevê tarifa informada pelo usuário e uma única fonte local de índices com edição na tela.
 
-## Escopo proposto e casos para os testes
+## Ferramentas e casos de referência
 
 | Rota sob /financas/ | Entradas e resultado | Caso de conferência |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Base analisada em 15/12/2026, commit `f13964e`. As oito entradas da [coleção](
 
 ## Dados e critérios
 
-- Proposta de arquivo `src/data/indices.ts` com unidade, período, fonte e data de conferência por indicador. Atualização manual versionada inicialmente. Alterações na tela valem para a simulação. Se faltar uma referência, pedir o valor e mostrar a lacuna. Separar projeções a taxa constante da correção por dados históricos. Usar acumulado publicado ou encadear fatores mensais de 12 meses completos.
+- [Base de índices](../src/data/indices.js) com unidade, período, fonte e data de conferência por indicador. A manutenção é manual pelo [painel de índices](publicacao.md#painel-de-índices). Alterações na tela valem para a simulação. Se faltar uma referência, pedir o valor e mostrar a lacuna. Separar projeções a taxa constante da correção por dados históricos. A série 13522 do SGS informa o IPCA acumulado. O IGP-M combina 12 fatores mensais da série 28655, com arredondamento do acumulado em duas casas.
 - Valores monetários em centavos. Para tarifas, preços do litro, taxas e razões, usar precisão adequada em inteiros escalados e arredondar os resultados monetários. O campo percentual de MEI aceita de 0 a 100, insuficiente para variações negativas e percentuais maiores.
 - Comparações de investimento com hipóteses explícitas, sem projetar retornos líquidos ou prometer rentabilidade. Considerar o período de remuneração da poupança e a TR. No financiamento, identificar juros, prazo e custos incluídos. Tratar como simulação de parcelas, sem atribuir o resultado ao CET.
 - Calendário anual com origem oficial e datas móveis revisadas. Separar feriados nacionais de pontos facultativos federais e datas locais. Usar os [utilitários de data em UTC](../src/lib/calc/datas.ts). Registrar valores legais na tabela anual e na documentação de regras.
@@ -29,9 +29,21 @@ Base analisada em 15/12/2026, commit `f13964e`. As oito entradas da [coleção](
 - [Banco Central — Calculadora do Cidadão](https://www.bcb.gov.br/acessoinformacao/calculadoradocidadao), [poupança](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) e [B3 — taxa DI](https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-segmentos-e-setoriais/di/). Ao comparar exemplos, igualar o momento dos aportes.
 - [IBGE — IPCA](https://www.ibge.gov.br/explica/inflacao.php), [FGV IBRE — IGP-M](https://portalibre.fgv.br/indices-de-precos) e [MGI — calendário federal de 2026](https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026/).
 
+## Dados iniciais e manutenção
+
+A coleta de 15/12/2026 usa a API de séries do Banco Central. As taxas da [base inicial](../src/data/indices.js) têm referência em 14/12/2026 para a meta Selic (SGS 432), CDI anualizado (4389) e poupança (195). Os acumulados terminam em novembro de 2026. As séries locais começam em dezembro de 2023 para o IPCA e em novembro de 2024 para o IGP-M. As referências administrativas prevalecem sobre a base no mesmo período. Os visitantes podem editar as taxas da simulação e recorrer à tabela local em caso de indisponibilidade.
+
+As exportações usam pdf-lib e write-excel-file sob demanda no navegador. Cada linha da tabela guarda o mês e os valores em centavos. O saldo é a última coluna. Os arquivos de juros incluem os comparativos. Para o financiamento, a seleção de SAC ou Price define qual tabela será exportada. O WhatsApp recebe a lista do churrasco quando o visitante abre o link.
+
 ## Integração e aceite
 
-1. Reutilizar componentes e cálculos comuns do [MEI](MEI.md). Estender a seleção D/E/F no cabeçalho, layouts e Pages Functions. Criar oito miniaturas 3D otimizadas. Ajustar a grade para oito itens, pois a do MEI expande o sétimo cartão. Manter E como padrão e tema individual.
-2. Escrever testes antes de implementar cada motor. Criar componentes Svelte, rotas Astro e completar os Markdown com explicação, ao menos três perguntas, fontes e data. Reaproveitar busca, rodapé, relacionadas, imagens sociais e sitemap.
-3. Mover o teste de assunto vazio de Finanças para Documentos enquanto estiver vazio. Validar os oito links, a busca, o sitemap, os temas, a privacidade e as larguras 375, 768 e 1280 px. Conferir também 412 px pelo histórico de deslocamento das fontes.
-4. Incluir as nove páginas no Lighthouse. Rodar `npm run verificar` e `node --test tests/painel.mjs`. Validar a troca D/F/E localmente. A implementação e a publicação são etapas posteriores ao levantamento.
+A seção acompanha o layout D, E ou F pelo mesmo vínculo de Pages Functions do MEI. O catálogo usa oito [miniaturas locais](../public/visuais/financas/) e a grade CLT da página inicial continua específica de trabalho. O caso de teste de categoria vazia passou para Documentos.
+
+Cobertura automatizada em [unidade](../src/lib/financas/financas.test.ts), [navegador](../tests/e2e/financas.spec.ts), [índices](../tests/indices.mjs), qualidade, busca e sitemap. Validar temas, larguras 375, 412, 768 e 1280 px, cálculos e exportações. O Lighthouse inclui o catálogo e as oito ferramentas.
+
+<details>
+<summary>Prompt das miniaturas • ImageGen integrado</summary>
+
+Square transparent background, 3 by 3 sprite sheet. Nine invisible equal square cells separated by generous transparent gutters. Each object is centered in its own square third and only fills 68% of each cell. No grid lines, no platforms, no labels. Gorgeous colorful tactile soft 3D miniatures made of clay and vinyl plastic, bold silhouettes, rounded shapes like premium designer toys, gentle ambient occlusion and realistic highlights, consistent three-quarter isometric view. Financial tools website. Top row from left to right: red gasoline pump with black hose, bold purple chunky percent symbol leaning, small stacked green and yellow bars with rising green arrow and a coin. Middle row left to right: small blue house with coral roof and a yellow key, glowing yellow light bulb with little orange lightning bolt, sky blue desk calendar with a green check. Bottom row left to right: peach apartment block with a golden coin at base, round red barbecue grill with lid open steak skewers and three stubby legs, cute blue piggy bank with golden coin. No lettering, no numbers. Keep all nine objects distinct and entirely separate with transparent space on all four sides of each one.
+
+</details>

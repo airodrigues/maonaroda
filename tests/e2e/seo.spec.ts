@@ -9,7 +9,8 @@ test('sitemap só com páginas indexáveis', async ({ request }) => {
   expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/');
   expect(sitemap).toContain('/mei/');
   expect(sitemap).toContain('/mei/recibo/');
-  expect(sitemap).not.toContain('/financas/');
+  expect(sitemap).toContain('/financas/financiamento/');
+  expect(sitemap).not.toContain('/documentos/');
   expect(sitemap).not.toContain('/dev/');
   expect(sitemap).not.toContain('/404');
 });
@@ -43,11 +44,11 @@ test('metodologia lista as fontes com a data de conferência', async ({ page }) 
   await expect(page.locator('main')).toContainText('10/11/2026');
 });
 
-test('nenhuma requisição a terceiros', async ({ page }) => {
+test('nenhuma requisição a terceiros', async ({ page, baseURL }) => {
   const externas: string[] = [];
   page.on('request', (r) => {
     const url = new URL(r.url());
-    if (url.hostname !== 'localhost' && url.protocol !== 'data:') externas.push(r.url());
+    if (url.origin !== new URL(baseURL!).origin && url.protocol !== 'data:') externas.push(r.url());
   });
   await page.goto('/');
   await page.getByRole('combobox').fill('ferias');

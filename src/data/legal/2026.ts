@@ -133,3 +133,20 @@ export const MEI_2026 = {
     'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/',
   ],
 };
+
+export const calendario = {
+  conferidoEm: '2026-12-15',
+  fonte: 'https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026/',
+  fixos: {
+    '01-01':'Confraternização Universal',
+    '04-21':'Tiradentes',
+    '05-01':'Dia do Trabalho',
+    '09-07':'Independência do Brasil',
+    '10-12':'Nossa Senhora Aparecida',
+    '11-02':'Finados',
+    '11-15':'Proclamação da República',
+    '11-20':'Consciência Negra',
+    '12-25':'Natal',
+  } as Record<string,string>,
+  paixao: {2024:'03-29',2025:'04-18',2026:'04-03',2027:'03-26',2028:'04-14',2029:'03-30',2030:'04-19'} as Record<number,string>,
+};
