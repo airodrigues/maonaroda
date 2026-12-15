@@ -1,4 +1,8 @@
-# Sprint atual • Finanças do dia a dia
+# Sprint atual • Documentos e fiscal
+
+Levantamento em 15/12/2026. As sete entradas estão previstas na coleção. [Escopo, referências e critérios propostos](DOCUMENTOS.md). Aguardando confirmação das opções para implementar. Nesta etapa houve apenas revisão do projeto e documentação, sem testes da aplicação, merge ou publicação.
+
+## Histórico • Finanças do dia a dia
 
 O proprietário aprovou as [oito ferramentas](FINANCAS.md), o [editor de índices](publicacao.md#painel-de-índices), o merge em `main` e a publicação após aprovação da suíte em 15/12/2026. A configuração inicial é E.
 
@@ -9,7 +13,7 @@ O proprietário aprovou as [oito ferramentas](FINANCAS.md), o [editor de índice
 - Testes independentes do painel e dos índices aprovados. Teste de edição do IPCA no KV local, leitura por outra sessão e restauração do valor. Verificação adicional do Svelte com zero erros e 11 avisos em componentes anteriores.
 - Conferidos os layouts D, F e E nas larguras 375, 412, 768 e 1280 px. Arquivos Excel e PDF verificados para aplicação de 36 meses e financiamento de 360 parcelas.
 
-Após o deploy, conferir o commit na Cloudflare, login do painel, cinco indicadores, nove URLs no sitemap e as simulações públicas. A manutenção das taxas de referência é manual.
+Publicação do merge `5e6f8dd` conferida na Cloudflare, com login do painel, cinco indicadores, nove URLs no sitemap e simulações públicas verificados. A manutenção das taxas de referência é manual.
 
 ## Histórico • MEI e negócios
 
