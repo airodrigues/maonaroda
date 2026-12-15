@@ -200,3 +200,12 @@ Conferência de 15/12/2026. Valores em centavos em `MEI_2026`, no [arquivo anual
 - Alerta para excesso até 20% e acima de 20%, com indicação de possível efeito retroativo. A data de efeito depende do início da atividade. [Portal do Empreendedor](https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/)
 - Contratação pelo MEI com contribuição patronal de 3% e FGTS de 8%. O modelo considera doze salários, 13º, terço das férias e benefícios constantes sem incidência. Calcula os encargos dos adicionais por parcela. O desconto do segurado integra o bruto. Para salário de R$ 1.800 e benefícios mensais de R$ 100, o mês comum custa R$ 2.098. Somam-se R$ 1.800, R$ 600 e R$ 264 aos doze meses, totalizando R$ 27.840. [eSocial](https://www.gov.br/esocial/pt-br/microempreendedor-individual/perguntas-frequentes/)
 - Retenções usam bases e alíquotas escolhidas pelo usuário. A ferramenta calcula valores, sem classificar automaticamente serviços, municípios ou regimes. [NFS-e](https://www.gov.br/nfse/pt-br/perguntas-frequentes/teste-do-perguntas)
+
+## 7. Finanças do dia a dia
+
+Calendário conferido em 15/12/2026 e declarado em [calendario](../src/data/legal/2026.ts). A faixa coberta vai de 2024 a 2030. Consideramos os feriados nacionais fixos, inclusive 20 de novembro, e a Sexta-feira da Paixão conforme a referência federal de 2026. Para anos futuros usamos projeções do calendário. Pontos facultativos e feriados locais entram por opção do visitante. A contagem evita duplicidade entre fim de semana, feriado e folga cadastrada.
+
+- [Calendário MGI de 2026](https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026/)
+- [Lei 662 com as atualizações dos feriados nacionais](https://www.planalto.gov.br/ccivil_03/leis/l0662.htm), [Lei 6.802 sobre 12 de outubro](https://www.planalto.gov.br/ccivil_03/leis/l6802.htm) e [Lei 14.759 sobre 20 de novembro](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm).
+
+Premissas de juros, amortizações e referências de mercado estão em [Finanças](FINANCAS.md). O reajuste usa o percentual selecionado pelo visitante e não determina as cláusulas aplicáveis ao contrato.
