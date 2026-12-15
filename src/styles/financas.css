@@ -1,0 +1,136 @@
+@import './mei.css';
+
+.financas {
+  --contorno: color-mix(in srgb, var(--texto) 50%, var(--fundo));
+  --sombra: 0 10px 30px color-mix(in srgb, var(--texto) 8%, transparent);
+  --realce: color-mix(in srgb, var(--cor) 15%, var(--cartao));
+}
+.financas .resumo-mei,
+.financas fieldset,
+.financas details,
+.relatorio {
+  border: 1px solid var(--linha);
+  border-radius: var(--radius-cartao);
+  padding: clamp(14px, 2vw, 26px);
+  min-width: 0;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+.financas .resumo-mei {
+  border-top: 5px solid var(--cor);
+}
+.financas :is(select, input, textarea) {
+  border-width: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.financas p {
+  border-color: var(--linha);
+}
+.financas fieldset,
+.relatorio {
+  display: grid;
+  gap: 1rem;
+}
+.financas legend,
+.financas summary {
+  font-weight: 800;
+}
+.financas summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+}
+.financas details {
+  padding-block: 8px;
+}
+.financas details[open] > * {
+  margin-bottom: 12px;
+}
+.financas .botao {
+  box-shadow: none;
+  border-width: 1px;
+}
+.financas .botao:not(.botao-claro) {
+  background: var(--texto);
+  color: var(--fundo);
+}
+.campo-numero {
+  min-width: 0;
+}
+.financas .inverter {
+  font-size: 0.875rem;
+  min-height: 44px;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.financas .rolagem {
+  max-height: 24rem;
+  overflow: auto;
+  min-width: 0;
+}
+.financas table {
+  width: 100%;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.financas :is(td, th) {
+  padding: 0.7rem;
+  border-bottom: 1px solid var(--linha);
+}
+.financas th {
+  position: sticky;
+  top: 0;
+  background: var(--fundo);
+}
+.financas tr.selecionado {
+  background: var(--realce);
+}
+.relatorio,
+.largura-total {
+  grid-column: 1/-1;
+}
+.grafico {
+  height: 180px;
+  display: flex;
+  align-items: end;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--contorno);
+}
+.grafico span {
+  flex: 1;
+  background: var(--cor);
+  opacity: 0.65;
+}
+.grafico .selecionado {
+  background: var(--texto);
+  opacity: 1;
+  min-width: 3px;
+}
+.financas .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.financas .acoes button {
+  flex: 1;
+  white-space: nowrap;
+}
+.financas input[type='range'] {
+  padding: 0;
+  accent-color: var(--cor);
+}
+.financas small {
+  line-height: 1.45;
+}
+.financas label {
+  align-content: start;
+}
+.financas textarea {
+  resize: vertical;
+}
+.financas input:focus-visible {
+  outline-color: var(--texto);
+}

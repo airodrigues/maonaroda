@@ -1,0 +1,14 @@
+---
+import Aluguel from '../../components/financas/Aluguel.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('reajuste-de-aluguel');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Aluguel client:load />
+  </div>
+</Ferramenta>

@@ -1,0 +1,14 @@
+---
+import Dias from '../../components/financas/Dias.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('dias-uteis');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Dias client:load />
+  </div>
+</Ferramenta>

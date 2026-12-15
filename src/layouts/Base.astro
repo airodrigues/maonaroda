@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { usaCatalogo } from '../data/assuntos';
 import fonteTitulo from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import fonteMiniaturas from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import fonteTexto from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
@@ -29,7 +30,7 @@ const paraScript = (dados: object) => JSON.stringify(dados).replace(/</g, '\\u00
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-visual={Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/mei/') ? 'e' : undefined}>
+<html lang="pt-BR" data-visual={Astro.url.pathname === '/' || usaCatalogo(Astro.url.pathname) ? 'e' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,7 +52,7 @@ const paraScript = (dados: object) => JSON.stringify(dados).replace(/</g, '\\u00
 
     <meta name="theme-color" content="#ffd60a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {Astro.url.pathname.startsWith('/mei/') && <link rel="preload" href={fonteMiniaturas} as="font" type="font/woff2" crossorigin />}
+    {usaCatalogo(Astro.url.pathname) && <link rel="preload" href={fonteMiniaturas} as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
 

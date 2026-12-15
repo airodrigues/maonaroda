@@ -1,5 +1,5 @@
 ---
-import { ASSUNTOS } from '../../data/assuntos';
+import { ASSUNTOS, usaCatalogo } from '../../data/assuntos';
 import AlternadorTema from './AlternadorTema.astro';
 import Icone from './Icone.astro';
 
@@ -9,7 +9,7 @@ const caminho = Astro.url.pathname;
 <header class="sobre-cor border-b-2 border-tinta bg-marca">
   <div class="miolo flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
     <a href="/" class="font-titulo text-2xl leading-none font-extrabold tracking-tight sm:text-[1.7rem]">
-      {(caminho === '/' || caminho.startsWith('/mei/')) && (
+      {(caminho === '/' || usaCatalogo(caminho)) && (
         <>
           <i class="marca-d"><Icone nome="sunrise" tamanho={30} /></i>
           <i class="marca-e"><Icone nome="hand" /></i>

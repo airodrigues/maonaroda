@@ -1,0 +1,14 @@
+---
+import Porcentagem from '../../components/financas/Porcentagem.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/financas.css';
+
+const ferramenta = await ferramentaPorSlug('porcentagem');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio financas">
+    <Porcentagem client:load />
+  </div>
+</Ferramenta>

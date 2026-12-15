@@ -46,3 +46,7 @@ A [função pública](../functions/index.js) lê a chave `inicio` em Workers KV 
 ## MEI e negócios
 
 O mesmo visual salvo para a página inicial vale para a seção MEI e as ferramentas desse assunto. O catálogo recebe os tons de cada tema e as ilustrações 3D. A navegação comum continua disponível pelos links de assunto. Consulte [MEI e negócios](MEI.md) para saber como adicionar conteúdo ou validar uma ferramenta.
+
+## Finanças do dia a dia
+
+A escolha global D, E ou F alcança a página inicial, MEI e Finanças. O catálogo de Finanças organiza as oito ferramentas em até quatro colunas. Os controles dos gráficos alteram o mês em destaque, com valores equivalentes na tabela. A edição de taxas pelo visitante vale na simulação atual. Consulte [Finanças](FINANCAS.md) e [painel de índices](publicacao.md#painel-de-índices).
