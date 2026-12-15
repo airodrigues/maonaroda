@@ -1,8 +1,8 @@
-# MEI e negócios • Levantamento de 15/12/2026
+# MEI e negócios • Ferramentas de 2026
 
-Base analisada em `e009668`. As sete entradas da [coleção](../src/content/ferramentas/) têm metadados e `publicada: false`. Faltam rotas, componentes interativos, lógica e testes. A proposta abaixo detalha o ciclo 5 da [especificação](superpowers/specs/2026-11-10-maonaroda-fundacao-clt-design.md).
+As sete entradas da [coleção](../src/content/ferramentas/) possuem páginas em [src/pages/mei](../src/pages/mei) e [componentes Svelte](../src/components/mei). Esta entrega implementa o ciclo 5 da [especificação](superpowers/specs/2026-11-10-maonaroda-fundacao-clt-design.md).
 
-## Entregas propostas
+## Ferramentas e critérios de aceite
 
 | Rota sob /mei/ | Entradas e resultado | Verificação antes de liberar |
 | --- | --- | --- |
@@ -14,14 +14,16 @@ Base analisada em `e009668`. As sete entradas da [coleção](../src/content/ferr
 | custo-de-funcionario | Empregador MEI, salário, piso aplicável e benefícios. Mostrar desembolso mensal, custo anual e média mensal, com encargos, 13º e adicional de férias. | Separar custo patronal de descontos do empregado. Conferir incidências por verba e evitar contar o mês de férias duas vezes. Para outros empregadores, definir regimes e regras próprios. [eSocial](https://www.gov.br/esocial/pt-br/microempreendedor-individual/perguntas-frequentes/) |
 | retencao-de-impostos | Simulador de serviços com valor bruto e seleção de IRRF, PIS, Cofins, CSLL, INSS e ISS. Informar base e alíquota de cada retenção aplicável. Exibir parcelas, soma e líquido. | Testar sem retenção, bases distintas, arredondamento e totais inconsistentes. A determinação automática de incidência exige escopo por regime, serviço, tomador, município e vigência. [Portal Nacional da NFS-e](https://www.gov.br/nfse/pt-br/perguntas-frequentes/teste-do-perguntas) |
 
-## Integração e aceite
+## Integração
 
-- Criar testes de unidade antes dos motores. Reutilizar centavos, campos e validações existentes. Conferir regras legais na data da implementação e registrar fontes e vigência na tabela anual e na documentação legal.
-- Carregar as bibliotecas de QR e PDF localmente apenas nas rotas correspondentes. Manter dados, chaves e assinatura em memória. Evitar parâmetros de compartilhamento, armazenamento persistente e pré-carregamento de links externos com dados do usuário.
-- Adaptar [Ferramenta.astro](../src/layouts/Ferramenta.astro) para instruções e avisos próprios dos geradores e dos cálculos empresariais. Completar cada Markdown com explicação, três perguntas ou mais, fontes e data de atualização.
-- Ativar cada entrada junto com sua rota. Verificar cartões, busca, rodapé, relacionadas, imagens sociais e sitemap. A grade principal filtra trabalho explicitamente. Proposta de acesso por menu e busca nos três layouts, preservando a grade CLT.
-- Atualizar os testes de home, SEO e qualidade que usam MEI como seção vazia. Manter o caso vazio em uma categoria ainda em preparação. Validar os dois temas em 375, 768 e 1280 px, privacidade, acessibilidade e downloads. Rodar o conjunto de verificações do projeto antes da publicação.
+- Os [cálculos](../src/lib/calc/mei.ts) usam centavos e a [tabela anual](../src/data/legal/2026.ts). Conferir os imports de 2026 ao atualizar o exercício e consultar as [regras](regras-legais-2026.md). Escopo aprovado para custo do empregador MEI e retenções manuais.
+- O [Pix](../src/lib/calc/pix.ts) usa BR Code estático e CRC-16. O componente gera a imagem com qrcode. O [recibo](../src/lib/recibo.ts) usa Canvas e pdf-lib, carregado ao baixar. Dados e assinatura ficam em memória. O link do WhatsApp é aberto por ação explícita.
+- A busca, as relacionadas, o rodapé e o sitemap leem a coleção. A tela inicial mantém os quatro atalhos CLT. O menu dá acesso a MEI. A função de Pages em `functions/mei/` reaproveita o visual global da página inicial. As miniaturas ficam em [public/visuais/mei](../public/visuais/mei).
+- Testes de unidade em [mei.test.ts](../src/lib/calc/mei.test.ts), de fluxo em [mei.spec.ts](../tests/e2e/mei.spec.ts) e de acessibilidade em [qualidade.spec.ts](../tests/e2e/qualidade.spec.ts). A seção e as sete páginas entram no Lighthouse.
 
-## Decisão de escopo
+<details>
+<summary>Prompt das miniaturas • ImageGen integrado</summary>
 
-Recomenda-se começar com custo para empregador MEI e retenções informadas pelo usuário. Para automatizar a identificação dos tributos, delimitar os primeiros serviços, regimes, municípios e tipos de contratante a cobrir antes de codificar as regras.
+Square, transparent background, 3 by 3 sprite sheet, nine equal invisible square cells. Center each miniature inside its own cell, leave wide transparent gutters and margin on every side. No borders, no text, no numbers. High-end tactile 3D clay miniature icons with thick rounded shapes, delightful designer vinyl plastic objects, soft studio lighting, bold colors and highlights, Brazilian small business website. Each isolated toy is 72% of its cell, front three-quarter view. Top row left to right: orange price tag with yellow coin, purple speedometer gauge with green and orange arc, smiling stylized blue person bust with tiny gold coin. Middle row left to right: mint turquoise Pix diamond emblem with miniature QR pattern card behind, white curled receipt sheet with purple pen, bright green chat bubble with white phone handset. Bottom row left to right: deep blue calculator with pink percent badge, lilac storefront with coral awning, tiny yellow star. Transparent background.
+
+</details>

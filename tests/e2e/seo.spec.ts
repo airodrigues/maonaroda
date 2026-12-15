@@ -7,7 +7,9 @@ test('sitemap só com páginas indexáveis', async ({ request }) => {
   expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/rescisao/');
   expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/salario-liquido/5000/');
   expect(sitemap).toContain('https://maonarodaweb.com.br/trabalho/');
-  expect(sitemap).not.toContain('/mei/');
+  expect(sitemap).toContain('/mei/');
+  expect(sitemap).toContain('/mei/recibo/');
+  expect(sitemap).not.toContain('/financas/');
   expect(sitemap).not.toContain('/dev/');
   expect(sitemap).not.toContain('/404');
 });

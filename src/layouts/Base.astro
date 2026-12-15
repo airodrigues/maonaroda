@@ -28,7 +28,7 @@ const paraScript = (dados: object) => JSON.stringify(dados).replace(/</g, '\\u00
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-visual={Astro.url.pathname === "/" ? "e" : undefined}>
+<html lang="pt-BR" data-visual={Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/mei/') ? 'e' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,14 @@
+---
+import Preco from '../../components/mei/Preco.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('precificacao');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <Preco client:load />
+  </div>
+</Ferramenta>

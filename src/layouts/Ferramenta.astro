@@ -35,6 +35,8 @@ const {
   subpagina,
 } = Astro.props;
 
+const negocio = ferramenta.assunto === 'mei';
+const gerador = negocio && ferramenta.titulo.startsWith('Gerador');
 const assunto = ASSUNTOS.find((a) => a.slug === ferramenta.assunto);
 if (!assunto) throw new Error(`Assunto inexistente: ${ferramenta.assunto}`);
 
@@ -63,10 +65,13 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
 ---
 
 <Base titulo={tituloPagina} descricao={descricao} canonica={url} jsonLd={jsonLd}>
-  <div class="sobre-cor border-b-2 border-tinta bg-marca">
+  <div class:list={negocio ? 'capa-mei' : 'sobre-cor border-b-2 border-tinta bg-marca'}>
     <div class="miolo pt-2 pb-6 sm:pb-8">
       <Trilha itens={trilha} />
-      <h1 class="mt-2 text-3xl sm:text-5xl">{titulo}</h1>
+      <div class="mt-2 flex items-center gap-4">
+        {negocio && <img src={`/visuais/mei/${ferramenta.slug}.webp`} alt="" width="86" height="86" class="w-16 shrink-0 sm:w-24" />}
+        <h1 class="text-3xl sm:text-5xl">{titulo}</h1>
+      </div>
       <p class="mt-2 max-w-leitura sm:text-lg">{descricao}</p>
     </div>
   </div>
@@ -75,7 +80,7 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
     <div>
       <slot />
       <noscript>
-        <p class="cartao mt-4 p-4 font-semibold">Esta calculadora precisa de JavaScript ativado.</p>
+        <p class="cartao mt-4 p-4 font-semibold">Esta ferramenta precisa de JavaScript ativado.</p>
       </noscript>
     </div>
 
@@ -84,14 +89,14 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
     <slot name="extra" />
 
     <section aria-labelledby="titulo-como-calculamos" class="prosa">
-      <h2 id="titulo-como-calculamos" class="!mt-0 text-2xl sm:!text-3xl">Como calculamos</h2>
+      <h2 id="titulo-como-calculamos" class="!mt-0 text-2xl sm:!text-3xl">{gerador ? 'Como usar' : 'Como calculamos'}</h2>
       <Content />
       <EspacoAnuncio posicao="texto" />
 
       {
         fontes.length > 0 && (
           <>
-            <h3>Fontes oficiais</h3>
+            <h3>{negocio ? 'Fontes e referências' : 'Fontes oficiais'}</h3>
             <ul>
               {fontes.map((f) => (
                 <li>
@@ -127,12 +132,15 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
       )
     }
 
-    <aside aria-label="Aviso" class="flex max-w-leitura gap-3 rounded-cartao border-2 border-dashed border-contorno p-4">
+    {!negocio && <aside aria-label="Aviso" class="flex max-w-leitura gap-3 rounded-cartao border-2 border-dashed border-contorno p-4">
       <Icone nome="info" tamanho={22} class="mt-0.5" />
       <p>
         O resultado é uma estimativa com as regras de {SITE.anoVigente} e não substitui o cálculo do RH, do contador
         ou do sindicato. Acordos e convenções coletivas podem mudar os valores.
       </p>
-    </aside>
+    </aside>}
+    {negocio && <aside class="text-sm text-suave">
+      {gerador ? 'Os dados são processados no seu navegador. Revise o conteúdo antes de compartilhar.' : 'Esta simulação é uma estimativa. Confirme as regras aplicáveis ao seu negócio com um contador.'}
+    </aside>}
   </div>
 </Base>
