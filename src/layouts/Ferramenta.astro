@@ -69,7 +69,7 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
     <div class="miolo pt-2 pb-6 sm:pb-8">
       <Trilha itens={trilha} />
       <div class="mt-2 flex items-center gap-4">
-        {negocio && <img src={`/visuais/mei/${ferramenta.slug}.webp`} alt="" width="86" height="86" class="w-16 shrink-0 sm:w-24" />}
+        {negocio && <img src={`/visuais/mei/${ferramenta.slug}.webp`} alt="" width="86" height="86" class="h-16 w-16 shrink-0 sm:h-24 sm:w-24" />}
         <h1 class="text-3xl sm:text-5xl">{titulo}</h1>
       </div>
       <p class="mt-2 max-w-leitura sm:text-lg">{descricao}</p>

@@ -127,3 +127,10 @@
     text-align: center;
   }
 }
+
+/* Reserva a segunda linha para o nome da ferramenta durante a carga das fontes. */
+@media (max-width: 639px) {
+  .capa-mei nav li:last-child {
+    flex-basis: 100%;
+  }
+}
