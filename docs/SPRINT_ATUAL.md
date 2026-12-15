@@ -4,12 +4,12 @@
 
 ## Entrega para avaliação
 
-Três [propostas da página inicial](UI.md) em temas claro e escuro. A [galeria](mockups/index.html) reúne 18 imagens estáticas. O trabalho se limita à documentação e aos mockups.
+Seis [propostas da página inicial](UI.md) em temas claro e escuro. A [galeria](mockups/index.html) reúne 36 imagens estáticas. A preferida da primeira rodada foi A. A segunda rodada explora as opções D, E e F com liberdade de criação. O trabalho se limita à documentação e aos mockups.
 
 ## Verificações
 
-- Conferência visual e de largura em Chromium para 375, 768 e 1280 px nos dois temas. As 18 imagens abriram com as larguras previstas. Os seletores e os links para os PNGs foram conferidos.
-- Site de origem com Node 26.13.0 e dependências do arquivo de bloqueio. `npm test` passou nos 139 testes. `npm run check` terminou sem erros ou avisos. `npm run test:e2e` passou em 242 casos e pulou quatro conforme o tamanho de tela.
+- Conferência visual e de largura em Chromium para 375, 768 e 1280 px nos dois temas. As 36 imagens abriram com as larguras previstas. Os seletores e os links para os PNGs foram conferidos.
+- Na primeira rodada, site de origem com Node 26.13.0 e dependências do arquivo de bloqueio. `npm test` passou nos 139 testes. `npm run check` terminou sem erros ou avisos. `npm run test:e2e` passou em 242 casos e pulou quatro conforme o tamanho de tela.
 
 ## Próximo passo
 
