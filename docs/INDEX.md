@@ -4,6 +4,7 @@ Comece pela [sprint](SPRINT_ATUAL.md) e consulte o [histórico de correções](E
 
 - [Ambiente, comandos e pastas](../README.md)
 - [Arquitetura, dados, motores de cálculo, conteúdo, busca, SEO e privacidade](superpowers/specs/2026-11-10-maonaroda-fundacao-clt-design.md)
+- [MEI e negócios](MEI.md)
 - [Interface e propostas visuais](UI.md)
 - [Regras de cálculo, fontes e exemplos de 2026](regras-legais-2026.md)
 - [Execução e testes do ciclo 1](superpowers/plans/2026-11-10-maonaroda-fundacao-clt.md)

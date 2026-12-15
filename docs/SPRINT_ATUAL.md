@@ -1,4 +1,11 @@
-# Sprint atual • Painel de aparência
+# Sprint atual • MEI e negócios
+
+Levantamento concluído em 15/12/2026 na base publicada `e009668`. O [plano das sete ferramentas](MEI.md) registra escopo proposto, referências e critérios de aceite. A análise foi documental e de código. Implementação, testes e publicação das ferramentas estão pendentes.
+
+O próximo passo sugerido é iniciar preço de venda e link de WhatsApp. Confirmar a abrangência das retenções antes de implementar a parte fiscal.
+
+## Histórico • Painel de aparência
+
 
 Branch local `reformulacao-ui`. As [seis propostas](mockups/index.html) continuam disponíveis. O usuário escolheu E como padrão e autorizou a implementação da [troca global entre D, E e F](UI.md#página-inicial-configurável) na página inicial.
 
