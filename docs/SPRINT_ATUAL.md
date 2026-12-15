@@ -1,4 +1,11 @@
-# Sprint atual • MEI e negócios
+# Sprint atual • Finanças do dia a dia
+
+Em 15/12/2026 foi concluído o [levantamento das oito ferramentas](FINANCAS.md). A etapa cobriu a leitura do código, os requisitos, as fontes e os critérios de aceite. Implementação, testes e publicação estão pendentes.
+
+Após confirmar o escopo dos índices e das simulações financeiras, começar por porcentagem, combustíveis, energia e churrasco.
+
+## Histórico • MEI e negócios
+
 
 Em 15/12/2026 o usuário aprovou a implementação das [sete ferramentas](MEI.md) e autorizou merge e publicação após aprovação dos testes. A opção E é o padrão. A seleção compartilhada D, E ou F também alcança a seção MEI.
 
