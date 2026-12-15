@@ -99,3 +99,11 @@ A publicação do site com administração requer Cloudflare Pages Functions na 
 4. Para testar localmente, use uma senha diferente em `.dev.vars` na raiz, no formato `SENHA_ADMIN=...`. Rode `npm run build` e `npx wrangler pages dev dist --kv VISUAL --ip 127.0.0.1 --port 8788 --compatibility-date 2025-09-01`. Acesse http://127.0.0.1:8788/admin/. O servidor Astro isolado exibe a versão E. Teste a função com `node --test tests/painel.mjs`.
 
 Referências da Cloudflare para [vínculos do Pages](https://developers.cloudflare.com/pages/functions/bindings/) e [autenticação HTTP](https://developers.cloudflare.com/workers/examples/basic-auth/).
+
+## Painel de índices
+
+O mesmo login do [painel de aparência](#painel-de-aparência) dá acesso a [Índices econômicos](https://maonarodaweb.com.br/admin/#indices). Confira o período, a unidade e a fonte antes de salvar. A Selic e o CDI usam percentuais anuais. A poupança usa o rendimento mensal associado à data de início. Para o IPCA e o IGP-M, informe a variação acumulada em 12 meses e o mês final.
+
+Para incluir outro período, altere a referência, a taxa e o link HTTPS da fonte. Para corrigir um existente, clique no período em Histórico e correções. Salve cada indicador separadamente e aguarde a propagação do KV antes de editar o mesmo índice outra vez. Verifique as referências em [juros compostos](https://maonarodaweb.com.br/financas/juros-compostos/) ou [aluguel](https://maonarodaweb.com.br/financas/reajuste-de-aluguel/).
+
+O namespace VISUAL guarda um histórico por indicador sob o prefixo `indice:`. A rota pública `/financas/indices.json` mescla os períodos salvos com a [base inicial](../src/data/indices.js). A data de atualização é gerada pelo servidor no fuso de São Paulo. A edição administrativa exige login e mesma origem. As taxas preenchidas em uma calculadora são locais. Para testar o painel, use `node --test tests/painel.mjs tests/indices.mjs` e o emulador com KV local.

@@ -1,3 +1,5 @@
+import { lerIndices, gravarIndice } from '../src/lib/indices.js';
+import { painelIndices } from '../src/lib/painel-indices.js';
 import { aplicarVisual, lerVisual, visuais } from './index.js';
 
 const cabecalhos = {
@@ -37,7 +39,20 @@ export async function onRequest({ request, env }) {
   }
   if (request.method === 'POST') {
     if (request.headers.get('Origin') !== url.origin) return erro(403, 'Origem inválida.');
-    const opcao = new URLSearchParams(await request.text()).get('visual');
+    const form = new URLSearchParams(await request.text());
+    if (form.has('indice')) {
+      try {
+        const problema = await gravarIndice(env, form);
+        if (problema) return erro(400, problema);
+        return new Response(null, {
+          status: 303,
+          headers: { ...cabecalhos, Location: '/admin/?indiceSalvo=1#indices' },
+        });
+      } catch {
+        return erro(503, 'Falha ao atualizar o índice. Volte e tente novamente.');
+      }
+    }
+    const opcao = form.get('visual');
     if (!Object.hasOwn(visuais, opcao)) return erro(400, 'Visual inválido.');
     try {
       await env.VISUAL.put('inicio', opcao);
@@ -54,6 +69,7 @@ export async function onRequest({ request, env }) {
     return pagina;
   }
   const ativo = await lerVisual(env);
+  const indices = await lerIndices(env);
   const opcoes = Object.entries(visuais)
     .map(
       ([id, nome]) => `
@@ -73,7 +89,7 @@ export async function onRequest({ request, env }) {
 <title>Aparência • Mão na Roda</title>
 <link rel="stylesheet" href="/visuais/painel.css"></head>
 <body><main>
-<header><b>Mão na Roda / Administração</b><a href="/">Abrir site ↗</a></header>
+<header><b>Mão na Roda / Administração</b><a href="#indices">Índices econômicos</a><a href="/">Abrir site ↗</a></header>
 <h1>Página inicial</h1>
 <p>Layout ativo · <b>${visuais[ativo]}</b></p>
 <form method="post" action="/admin/">
@@ -81,7 +97,9 @@ export async function onRequest({ request, env }) {
 <section>${opcoes}</section></fieldset>
 <button>Salvar escolha</button>
 ${url.searchParams.has('salvo') ? '<p role="status">Alteração salva. A atualização pode levar alguns minutos.</p>' : ''}
-</form></main></body></html>`,
+</form>
+${painelIndices(indices, url)}
+</main></body></html>`,
     {
       headers: {
         ...cabecalhos,
