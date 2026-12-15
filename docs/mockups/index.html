@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mão na Roda • Mockups da página inicial</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #e7e7e7; color: #151515; font: 15px/1.4 system-ui, sans-serif }
+    header, form, main, fieldset { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    header { background: #fff; padding: 16px 2vw; justify-content: space-between; border-bottom: 1px solid #ccc }
+    h1 { font-size: 19px; margin: 0; letter-spacing: -.04em }
+    fieldset { padding: 4px; margin: 0; border: none; border-radius: 10px; background: #ededed; gap: 2px }
+    label { display: flex; position: relative }
+    input { position: absolute; opacity: 0 }
+    span { display: grid; place-items: center; cursor: pointer; min-height: 44px; padding: 0 13px; border-radius: 7px; font-size: 14px; font-weight: 600 }
+    input:checked + span { background: #141414; color: white }
+    input:focus-visible + span { outline: 3px solid #226ada }
+    main { align-items: flex-start; justify-content: center; padding: 1.5vw; gap: 1.5vw }
+    a { display: block; flex: 1 1 0; min-width: 0; max-width: var(--largura); color: inherit; text-decoration: none; font-weight: 600 }
+    img { display: block; width: 100%; margin-top: 10px; box-shadow: 0 2px 10px #0002; border-radius: 4px }
+    @media (max-width: 900px) {
+      main { padding: 16px; gap: 24px }
+      a { flex: 1 0 100% }
+      header { padding: 16px }
+      span { font-size: 13px; padding: 0 9px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mão na Roda · Mockups da página inicial</h1>
+    <form>
+      <fieldset aria-label="Proposta">
+        <label><input type="radio" name="proposta" value="a" checked><span>A · Ilustração</span></label>
+        <label><input type="radio" name="proposta" value="b"><span>B · Painel</span></label>
+        <label><input type="radio" name="proposta" value="c"><span>C · Perguntas</span></label>
+      </fieldset>
+      <fieldset aria-label="Largura da tela">
+        <label><input type="radio" name="largura" value="1280" checked><span>Computador</span></label>
+        <label><input type="radio" name="largura" value="768"><span>Tablet</span></label>
+        <label><input type="radio" name="largura" value="375"><span>Celular</span></label>
+      </fieldset>
+    </form>
+  </header>
+  <main>
+    <a data-tema="claro" target="_blank" rel="noopener">Tema claro ↗<img alt=""></a>
+    <a data-tema="escuro" target="_blank" rel="noopener">Tema escuro ↗<img alt=""></a>
+  </main>
+  <script>
+    const controles = document.querySelector('form')
+    function mostrarPar() {
+      const dados = new FormData(controles)
+      const proposta = dados.get('proposta')
+      const largura = dados.get('largura')
+      document.querySelector('main').style.setProperty('--largura', largura + 'px')
+      for (const link of document.querySelectorAll('[data-tema]')) {
+        const tema = link.dataset.tema
+        const imagem = link.querySelector('img')
+        link.href = proposta + '-' + tema + '-' + largura + '.png'
+        imagem.src = link.href
+        imagem.alt = 'Página inicial ' + proposta.toUpperCase() + ', tema ' + tema + ', ' + largura + ' px'
+      }
+    }
+    controles.addEventListener('change', mostrarPar)
+    mostrarPar()
+  </script>
+</body>
+</html>
