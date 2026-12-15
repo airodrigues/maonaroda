@@ -1,16 +1,13 @@
-# Sprint atual • Exploração visual
+# Sprint atual • Painel de aparência
 
-15/12/2026 · Branch local `reformulacao-ui` · Base `688c4a5`.
+Branch local `reformulacao-ui`. As [seis propostas](mockups/index.html) continuam disponíveis. O usuário escolheu E como padrão e autorizou a implementação da [troca global entre D, E e F](UI.md#página-inicial-configurável) na página inicial.
 
-## Entrega para avaliação
+## Verificações locais
 
-Seis [propostas da página inicial](UI.md) em temas claro e escuro. A [galeria](mockups/index.html) reúne 36 imagens estáticas. A preferida da primeira rodada foi A. A segunda rodada explora as opções D, E e F com liberdade de criação. O trabalho se limita à documentação e aos mockups.
+- 139 testes unitários passaram. Checagem de tipos sem erros. Playwright com 242 aprovações e quatro testes pulados por resolução. Build de produção com 42 páginas e 1.241 links internos conferidos.
+- O teste do painel cobriu autenticação, configuração ausente, origem, seleção e persistência.
+- Emulação de Pages Functions com KV local e navegador visitante independente. Trocas F → D → E, prévias, conferência nas larguras 375, 768 e 1280 px e análise axe da home nos dois temas em 1280 px. E ficou ativa.
 
-## Verificações
+## Pendências
 
-- Conferência visual e de largura em Chromium para 375, 768 e 1280 px nos dois temas. As 36 imagens abriram com as larguras previstas. Os seletores e os links para os PNGs foram conferidos.
-- Na primeira rodada, site de origem com Node 26.13.0 e dependências do arquivo de bloqueio. `npm test` passou nos 139 testes. `npm run check` terminou sem erros ou avisos. `npm run test:e2e` passou em 242 casos e pulou quatro conforme o tamanho de tela.
-
-## Próximo passo
-
-Aguardar a escolha do usuário e a autorização para implementar. Testar a proposta escolhida após a implementação, incluindo acessibilidade, navegação e cálculos. Publicação e merge na `main` dependem de autorização explícita. Nenhum envio remoto nesta etapa.
+Aguardar autorização de publicação e merge em `main`. Configurar [vínculo KV e segredo](publicacao.md#painel-de-aparência) na Cloudflare e rodar `npm run verificar` antes da publicação. Validar login e propagação da escolha no domínio após o deploy.

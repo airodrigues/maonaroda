@@ -1,0 +1,484 @@
+@import '@fontsource-variable/nunito/wght.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+
+[data-visual] {
+  --largura: min(89%, 1150px);
+  --linha: color-mix(in srgb, var(--texto) 20%, transparent);
+
+  --fundo: #f7f7ff;
+  --texto: #231b47;
+  --suave: #595576;
+  --cor: #6242d9;
+  --familia: 'Nunito Variable', sans-serif;
+  --titulo: var(--familia);
+}
+[data-visual][data-tema='escuro'] {
+  --fundo: #131021;
+  --texto: #f6f3ff;
+  --suave: #cdc9e1;
+  --cartao: #2a2541;
+  --cor: #b7a3ff;
+}
+[data-visual='d'] {
+  --fundo: #fffaf1;
+  --texto: #113d38;
+  --cor: #126354;
+  --familia: 'DM Sans Variable', sans-serif;
+  --titulo: 'Fraunces Variable', serif;
+}
+[data-visual='d'][data-tema='escuro'] {
+  --fundo: #08192b;
+  --texto: #fff0d4;
+  --cartao: #132940;
+  --cor: #ffbd67;
+}
+[data-visual='f'] {
+  --familia: 'Space Grotesk Variable', sans-serif;
+  --fundo: #f4f3ed;
+  --texto: #11110f;
+  --linha: var(--texto);
+}
+[data-visual='f'][data-tema='escuro'] {
+  --fundo: #10100f;
+  --texto: #f4f3ed;
+}
+[data-visual='f'] body {
+  --cor: #ff5126;
+}
+[data-visual] body {
+  font-family: var(--familia);
+}
+[data-visual] header,
+[data-visual] .pesquisa .sobre-cor {
+  --texto: inherit;
+  --suave: inherit;
+  --cartao: inherit;
+}
+[data-visual] header {
+  background: transparent;
+  color: var(--texto);
+  border: 0;
+}
+[data-visual] header .miolo {
+  width: var(--largura);
+  padding: 14px 0;
+}
+[data-visual] header .miolo > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 950 clamp(21px, 3vw, 30px)/1 var(--titulo);
+  letter-spacing: -0.055em;
+}
+[data-visual] header i,
+.baia,
+.miniaturas,
+.poster,
+.arte,
+.garantias,
+.ferramentas p {
+  display: none;
+}
+[data-visual] header .botao {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+}
+[data-visual] header nav {
+  font-size: 15px;
+}
+[data-visual] footer {
+  margin-top: 40px;
+  border: 0;
+  border-top: 1px solid var(--linha);
+  background: transparent;
+  color: var(--texto);
+}
+[data-visual] footer :is(h2, .font-titulo) {
+  font-family: var(--titulo);
+  color: inherit;
+}
+.inicio :is(h1, h2, h3) {
+  font-family: var(--titulo);
+  letter-spacing: -0.045em;
+}
+.chamada p {
+  margin: 16px 0 22px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+}
+.pesquisa {
+  text-align: left;
+}
+.pesquisa label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pesquisa .sobre-cor {
+  color: var(--texto);
+}
+.pesquisa label + div {
+  min-height: 58px;
+  border: 1px solid var(--linha);
+  border-radius: 40px;
+  background: var(--cartao);
+  color: var(--texto);
+  box-shadow: 0 6px 30px #12163e14;
+  padding: 0 20px;
+}
+.pesquisa input {
+  font: 600 16px var(--familia);
+}
+.pesquisa input::placeholder {
+  color: currentColor;
+  opacity: 0.8;
+}
+.ferramentas {
+  display: grid;
+}
+.ferramentas a,
+.categoria,
+.garantias span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ferramentas a {
+  min-height: 60px;
+  padding: 16px 0;
+  border-top: 1px solid var(--linha);
+}
+.ferramentas a:hover h3 {
+  text-decoration: underline;
+}
+.ferramentas a span,
+.categoria span {
+  margin-left: auto;
+}
+.ferramentas h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+}
+.categoria {
+  padding-bottom: 14px;
+  grid-column: 1/-1;
+}
+.categoria h2 {
+  font-size: clamp(24px, 3vw, 36px);
+}
+.categoria span {
+  font-size: 13px;
+  font-weight: 650;
+}
+.garantias {
+  justify-content: center;
+  gap: 12px 5vw;
+  flex-wrap: wrap;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 750;
+}
+.garantias span {
+  gap: 7px;
+}
+.garantias svg {
+  color: var(--cor);
+}
+
+/* Miniaturas */
+[data-visual='e'] {
+  & header .marca-e {
+    display: grid;
+    place-items: center;
+    background: var(--cor);
+    color: var(--fundo);
+    width: 36px;
+    height: 36px;
+    border-radius: 13px;
+    transform: rotate(-14deg);
+  }
+  & .inicio {
+    display: grid;
+    width: var(--largura);
+    margin: 20px auto 0;
+    gap: 26px;
+    align-items: center;
+  }
+  & .chamada {
+    text-align: center;
+  }
+  & .miniaturas {
+    display: block;
+  }
+  & h1 {
+    font-size: clamp(42px, 11vw, 52px);
+    line-height: 1;
+    font-weight: 950;
+  }
+  & h1 br {
+    display: none;
+  }
+  & h1 em {
+    color: var(--cor);
+    font-style: normal;
+  }
+  & .chamada p {
+    color: var(--suave);
+    max-width: 340px;
+  }
+  & .categoria {
+    display: none;
+  }
+  & .ferramentas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 22px);
+  }
+  & .ferramentas a {
+    --tom: #c2afff;
+    border: 0;
+    padding: clamp(10px, 1.4vw, 23px);
+    flex-wrap: wrap;
+    gap: 5px 2px;
+    border-radius: clamp(22px, 3vw, 38px);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--tom), white 45%), var(--tom));
+    box-shadow:
+      inset 1px 2px 3px #ffffff45,
+      0 12px 23px -16px #3120663b;
+  }
+  &[data-tema='escuro'] .ferramentas a {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--tom), #100831 58%),
+      color-mix(in srgb, var(--tom), #100831 80%)
+    );
+  }
+  & .ferramentas i {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: min(34vw, 210px);
+  }
+  & .ferramentas i svg {
+    width: 50%;
+    height: 50%;
+  }
+  &
+    .ferramentas
+    a:is(
+      [data-ferramenta='salario-liquido'],
+      [data-ferramenta='decimo-terceiro'],
+      [data-ferramenta='ferias'],
+      [data-ferramenta='rescisao']
+    )
+    i {
+    background: url('/visuais/miniaturas.webp') var(--posicao, 0 0) / 200% 200%;
+    width: auto;
+    aspect-ratio: 1;
+    max-width: 100%;
+    height: auto;
+    flex-basis: min(34vw, 210px);
+    margin: auto calc((100% - min(100%, 34vw, 210px)) / 2);
+    filter: drop-shadow(1px 10px 8px #321d602a);
+    & svg {
+      display: none;
+    }
+  }
+  & a[data-ferramenta='decimo-terceiro'] {
+    --tom: #ffb9d1;
+    --posicao: 100% 0;
+  }
+  & a[data-ferramenta='ferias'] {
+    --tom: #91e5d3;
+    --posicao: 0 100%;
+  }
+  & a[data-ferramenta='rescisao'] {
+    --tom: #a1c6ff;
+    --posicao: 100% 100%;
+  }
+  & .ferramentas h3 {
+    font-weight: 900;
+    font-size: clamp(16px, 2vw, 26px);
+  }
+  & .ferramentas span {
+    display: grid;
+    place-items: center;
+    width: clamp(25px, 3vw, 44px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffff48;
+  }
+  & .ferramentas span svg {
+    width: 65%;
+  }
+  & .garantias {
+    display: flex;
+    grid-column: 1/-1;
+  }
+  @media (min-width: 760px) {
+    & .inicio {
+      margin-top: 55px;
+      grid-template-columns: 38% 58%;
+      gap: 46px 4%;
+    }
+    & .chamada {
+      text-align: left;
+    }
+    & h1 {
+      font-size: min(6.6vw, 84px);
+    }
+    & h1 br {
+      display: initial;
+    }
+    & .pesquisa {
+      max-width: 386px;
+    }
+  }
+}
+
+/* Baía */
+[data-visual='d'] {
+  & header .marca-d {
+    display: block;
+    color: var(--cor);
+  }
+  & header .miolo > a {
+    text-transform: capitalize;
+    font-weight: 600;
+  }
+  & .baia,
+  .ferramentas p {
+    display: block;
+  }
+  & .chamada {
+    text-align: center;
+    padding: 34px 0 126px;
+    background: url('/visuais/baia.webp') center top / max(100%, 680px) 200.5% no-repeat;
+  }
+  &[data-tema='escuro'] .chamada {
+    background-position: center bottom;
+  }
+  & h1 {
+    font-size: clamp(39px, 7.2vw, 76px);
+    font-weight: 600;
+    line-height: 0.99;
+  }
+  & h1 em {
+    font-weight: 500;
+  }
+  &[data-tema='escuro'] h1 em {
+    color: var(--cor);
+  }
+  & .pesquisa {
+    width: min(89%, 495px);
+    margin: auto;
+  }
+  & .ferramentas {
+    width: var(--largura);
+    margin: 32px auto;
+    column-gap: 4vw;
+  }
+  & .ferramentas p {
+    font-size: clamp(13px, 1.3vw, 15px);
+    margin-top: 5px;
+    color: var(--suave);
+  }
+  & .ferramentas i {
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cor) 10%, transparent);
+    color: var(--cor);
+  }
+  @media (min-width: 760px) {
+    & .chamada {
+      padding: 46px 0 min(16vw, 235px);
+    }
+    & .ferramentas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+/* Cartaz */
+[data-visual='f'] {
+  & header .marca-f {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(var(--cor) 0deg 15deg, transparent 15deg 30deg);
+  }
+  & header .miolo > a {
+    text-transform: uppercase;
+  }
+  & .inicio {
+    width: var(--largura);
+    margin: auto;
+    display: grid;
+    border-top: 2px solid;
+    gap: 18px;
+  }
+  & .poster {
+    display: block;
+  }
+  & .chamada,
+  .garantias {
+    grid-column: 1/-1;
+  }
+  & h1 {
+    font:
+      400 min(14.4vw, 186px)/1.08 Anton,
+      sans-serif;
+    letter-spacing: -0.011em;
+    text-transform: uppercase;
+    margin: 24px 0 min(4vw, 44px);
+    white-space: nowrap;
+  }
+  & em {
+    color: var(--cor);
+    font-style: normal;
+  }
+  & .arte {
+    display: block;
+    background: var(--cor) url('/visuais/cartaz.webp') center/contain no-repeat;
+    aspect-ratio: 1.4;
+  }
+  & .categoria h2 {
+    font: 700 15px var(--familia);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  & .ferramentas h3 {
+    font: 600 clamp(24px, 3vw, 40px) var(--familia);
+    letter-spacing: -0.06em;
+  }
+  & .garantias {
+    display: flex;
+    border-block: 2px solid;
+    padding: 20px 0;
+  }
+  @media (min-width: 760px) {
+    & .inicio {
+      grid-template-columns: 50% 46%;
+      gap: 26px 4%;
+    }
+    & .arte {
+      aspect-ratio: auto;
+      min-height: min(32vw, 410px);
+    }
+    & .pesquisa {
+      max-width: 460px;
+      margin-left: auto;
+    }
+  }
+}
