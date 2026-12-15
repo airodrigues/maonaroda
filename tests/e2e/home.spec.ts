@@ -51,11 +51,11 @@ test('página de assunto com ferramentas publicadas', async ({ page }) => {
 });
 
 test('página de assunto sem ferramenta publicada fica fora do índice', async ({ page }) => {
-  const resposta = await page.goto('/mei/');
+  const resposta = await page.goto('/financas/');
   expect(resposta?.status()).toBe(200);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('MEI e negócios');
-  await expect(page.locator('main a[href^="/mei/"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Finanças do dia a dia');
+  await expect(page.locator('main a[href^="/financas/"]')).toHaveCount(0);
 });
 
 test('404 mostra a busca', async ({ page }) => {

@@ -1,0 +1,14 @@
+---
+import Pix from '../../components/mei/Pix.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('qr-code-pix');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <Pix client:load />
+  </div>
+</Ferramenta>

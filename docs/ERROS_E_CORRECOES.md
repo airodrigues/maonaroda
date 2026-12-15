@@ -3,3 +3,11 @@
 ## Domínio antigo na documentação histórica
 
 O domínio mudou no commit 688c4a5 após a redação da especificação e do plano. A configuração do site passou a usar maonarodaweb.com.br. Para evitar links desatualizados, consulte [SITE.url](../src/config.ts) ao preparar novas telas e materiais.
+
+## Deslocamento da trilha no celular
+
+A trilha de navegação em preço de venda e link de WhatsApp alternava entre uma e duas linhas durante o carregamento da Nunito. O Lighthouse registrou desempenho de 91. Abaixo de 640 px o nome da ferramenta agora ocupa uma linha própria, a miniatura reserva altura e largura e a fonte é pré-carregada. Ao incluir outra ferramenta, testar também a largura de 412 px com troca da fonte provisória pela definitiva.
+
+## Imagem principal na opção E
+
+A auditoria em celular identificou as miniaturas como o maior elemento visível, com renderização em 3,4 segundos em uma das execuções. O arquivo de 221 KB foi regenerado a partir da imagem original da galeria, em WebP de 680 px e 76 KB. Conferir o desempenho da home em cada atualização das imagens.

@@ -191,3 +191,12 @@ Estes pontos não têm resposta expressa nas fontes consultadas. Devem aparecer 
 2. **Arredondamento do INSS.** Não há exemplo oficial do desconto no teto. O total de R$ 988,09 é o resultado matematicamente exato da tabela progressiva arredondado uma vez e é o valor que o cálculo por parcela a deduzir produz.
 3. **Terço sobre o abono pecuniário.** Segue a posição da Receita (tributado). A Justiça do Trabalho tem decisões que tratam esse terço de outra forma; na folha de pagamento prevalece a orientação da Receita.
 4. **Rescisão.** O motor não cobre situações que dependem de convenção coletiva, estabilidade, culpa recíproca, contrato a prazo rompido antes do fim, nem a indenização do art. 9º da Lei 7.238/1984. O FGTS estimado ignora juros e correção.
+
+## 6. MEI e negócios
+
+Conferência de 15/12/2026. Valores em centavos em `MEI_2026`, no [arquivo anual](../src/data/legal/2026.ts).
+
+- MEI comum com limite anual de R$ 81.000 e mensal proporcional de R$ 6.750. MEI Caminhoneiro com R$ 251.600 anuais e R$ 20.966,67 por mês proporcional. Para jan–dez usa-se o teto anual. Na abertura após janeiro conta-se o mês de início inteiro até dezembro, inclusive. Exemplo de dois meses de caminhoneiro resulta em R$ 41.933,34. [LC 123, arts. 18-A e 18-F](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm)
+- Alerta para excesso até 20% e acima de 20%, com indicação de possível efeito retroativo. A data de efeito depende do início da atividade. [Portal do Empreendedor](https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/)
+- Contratação pelo MEI com contribuição patronal de 3% e FGTS de 8%. O modelo considera doze salários, 13º, terço das férias e benefícios constantes sem incidência. Calcula os encargos dos adicionais por parcela. O desconto do segurado integra o bruto. Para salário de R$ 1.800 e benefícios mensais de R$ 100, o mês comum custa R$ 2.098. Somam-se R$ 1.800, R$ 600 e R$ 264 aos doze meses, totalizando R$ 27.840. [eSocial](https://www.gov.br/esocial/pt-br/microempreendedor-individual/perguntas-frequentes/)
+- Retenções usam bases e alíquotas escolhidas pelo usuário. A ferramenta calcula valores, sem classificar automaticamente serviços, municípios ou regimes. [NFS-e](https://www.gov.br/nfse/pt-br/perguntas-frequentes/teste-do-perguntas)

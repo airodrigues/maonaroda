@@ -1,0 +1,14 @@
+---
+import Custo from '../../components/mei/Custo.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('custo-de-funcionario');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <Custo client:load />
+  </div>
+</Ferramenta>

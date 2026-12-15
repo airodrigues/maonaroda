@@ -28,7 +28,7 @@ export const ASSUNTOS: Assunto[] = [
     nome: 'MEI e negócios',
     cor: 'bg-assunto-mei',
     icone: 'store',
-    descricao: 'Preço de venda, limite do MEI, Pix, recibos e outras contas de quem tem um negócio.',
+    descricao: 'Calcule preços, limite do MEI, contratações e retenções. Gere Pix, recibos e links de WhatsApp.',
     intro:
       'Ferramentas para quem trabalha por conta própria ou toca um pequeno negócio: formar preço, acompanhar o limite do MEI, cobrar por Pix e emitir recibo sem complicação.',
   },

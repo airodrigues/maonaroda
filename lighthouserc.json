@@ -11,6 +11,14 @@
         "http://localhost/trabalho/ferias/index.html",
         "http://localhost/trabalho/rescisao/index.html",
         "http://localhost/trabalho/salario-liquido/5000/index.html",
+        "http://localhost/mei/index.html",
+        "http://localhost/mei/precificacao/index.html",
+        "http://localhost/mei/custo-de-funcionario/index.html",
+        "http://localhost/mei/limite-mei/index.html",
+        "http://localhost/mei/qr-code-pix/index.html",
+        "http://localhost/mei/recibo/index.html",
+        "http://localhost/mei/link-whatsapp/index.html",
+        "http://localhost/mei/retencao-de-impostos/index.html",
         "http://localhost/sobre/index.html"
       ],
       "settings": {

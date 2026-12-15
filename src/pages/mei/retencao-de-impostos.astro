@@ -1,0 +1,14 @@
+---
+import Retencao from '../../components/mei/Retencao.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('retencao-de-impostos');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <Retencao client:load />
+  </div>
+</Ferramenta>

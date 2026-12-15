@@ -42,3 +42,7 @@ Use case: stylized-concept. A square, transparent background 2x2 sprite sheet fo
 O usuário escolheu E como padrão e pediu uma escolha global entre D, E e F. A página [index.astro](../src/pages/index.astro) usa uma única busca e lista de calculadoras de trabalho. O atributo `data-visual` em `html` seleciona a composição de [inicio.css](../src/styles/inicio.css). A seleção substitui a antiga hierarquia de destaques e cartões por assunto na home. As categorias continuam no menu e no rodapé. O tema claro ou escuro continua individual.
 
 A [função pública](../functions/index.js) lê a chave `inicio` em Workers KV e aplica a escolha ao HTML antes de entregar a home. Ausência de configuração ou falha de leitura usa E. O [painel](../functions/admin.js) oferece prévias das páginas reais e salva a opção para as próximas visitas. Consulte a [configuração do painel](publicacao.md#painel-de-aparência).
+
+## MEI e negócios
+
+O mesmo visual salvo para a página inicial vale para a seção MEI e as ferramentas desse assunto. O catálogo recebe os tons de cada tema e as ilustrações 3D. A navegação comum continua disponível pelos links de assunto. Consulte [MEI e negócios](MEI.md) para saber como adicionar conteúdo ou validar uma ferramenta.

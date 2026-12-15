@@ -120,3 +120,16 @@ export const TABELA_2026: TabelaLegal = {
     ),
   ],
 };
+
+export const MEI_2026 = {
+  comum: { anual: 8100000, mensal: 675000 },
+  caminhoneiro: { anual: 25160000, mensal: 2096667 },
+  excesso: 0.2,
+  contribuicaoPatronal: 0.03,
+  conferidoEm: '2026-12-15',
+  fontes: [
+    'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm',
+    'https://www.gov.br/esocial/pt-br/microempreendedor-individual/perguntas-frequentes/',
+    'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/',
+  ],
+};

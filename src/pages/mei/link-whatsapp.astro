@@ -1,0 +1,14 @@
+---
+import WhatsApp from '../../components/mei/WhatsApp.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('link-whatsapp');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <WhatsApp client:load />
+  </div>
+</Ferramenta>
