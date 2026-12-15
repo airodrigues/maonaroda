@@ -8,6 +8,10 @@ Branch local `reformulacao-ui`. As [seis propostas](mockups/index.html) continua
 - O teste do painel cobriu autenticação, configuração ausente, origem, seleção e persistência.
 - Emulação de Pages Functions com KV local e navegador visitante independente. Trocas F → D → E, prévias, conferência nas larguras 375, 768 e 1280 px e análise axe da home nos dois temas em 1280 px. E ficou ativa.
 
-## Pendências
+## Publicação de 15/12/2026
 
-Aguardar autorização de publicação e merge em `main`. Configurar [vínculo KV e segredo](publicacao.md#painel-de-aparência) na Cloudflare e rodar `npm run verificar` antes da publicação. Validar login e propagação da escolha no domínio após o deploy.
+Merge em `main` e publicação autorizados pelo proprietário. Cloudflare Pages com vínculo de produção `VISUAL` e segredo `SENHA_ADMIN` configurados. A chave `inicio` foi gravada e relida com o valor `e`.
+
+`npm run verificar` passou nas oito URLs do Lighthouse, com desempenho de 99 a 100, acessibilidade de 98 a 100 e SEO 100. O teste do painel também passou.
+
+Para conferir uma implantação, compare o commit de produção da Cloudflare com a `main` no GitHub, confira o visual em https://maonarodaweb.com.br/ e valide o login, a escolha ativa e as prévias em `/admin/`.
