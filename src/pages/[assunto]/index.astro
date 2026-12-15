@@ -21,7 +21,7 @@ interface Props {
 
 const { assunto } = Astro.props;
 const ferramentas = (await doAssunto(assunto.slug)).sort((a, b) => Number(b.publicada) - Number(a.publicada));
-const catalogo = assunto.slug === 'mei' || assunto.slug === 'financas';
+const catalogo = assunto.slug !== 'trabalho';
 const temPublicada = ferramentas.some((f) => f.publicada);
 const trilha = [
   { nome: 'Início', url: `${SITE.url}/` },
@@ -35,7 +35,7 @@ const trilha = [
   noindex={!temPublicada}
   jsonLd={[jsonLdTrilha(trilha)]}
 >
-  <div class:list={catalogo ? 'capa-mei' : ['sobre-cor border-b-2 border-tinta', assunto.cor]}>
+  <div class:list={assunto.slug === 'documentos' ? 'capa-mei capa-documentos' : catalogo ? 'capa-mei' : ['sobre-cor border-b-2 border-tinta', assunto.cor]}>
     <div class="miolo pt-2 pb-8">
       <Trilha itens={trilha} />
       <div class="mt-3 flex items-center gap-4">

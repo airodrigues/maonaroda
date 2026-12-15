@@ -50,12 +50,12 @@ test('página de assunto com ferramentas publicadas', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
-test('página de assunto sem ferramenta publicada fica fora do índice', async ({ page }) => {
+test('catálogo de documentos publicado e indexável', async ({ page }) => {
   const resposta = await page.goto('/documentos/');
   expect(resposta?.status()).toBe(200);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Documentos e fiscal');
-  await expect(page.locator('main a[href^="/documentos/"]')).toHaveCount(0);
+  await expect(page.locator('main a[href^="/documentos/"]')).toHaveCount(7);
 });
 
 test('404 mostra a busca', async ({ page }) => {

@@ -5,7 +5,8 @@ import { test, expect } from '@playwright/test';
 const PAGINAS = [
   { nome: 'home', caminho: '/' },
   { nome: 'assunto', caminho: '/trabalho/' },
-  { nome: 'assunto sem ferramenta', caminho: '/documentos/' },
+  { nome: 'Documentos', caminho: '/documentos/' },
+  ...["cpf","cnpj","pis-pasep","cnh","inscricao-estadual","chave-nfe","ofx-para-excel"].map(nome => ({nome,caminho:'/documentos/'+nome+'/'})),
   { nome: 'Finanças', caminho: '/financas/' },
   ...['alcool-ou-gasolina', 'porcentagem', 'juros-compostos', 'financiamento', 'consumo-de-energia', 'dias-uteis', 'reajuste-de-aluguel', 'churrasco'].map(nome => ({nome, caminho: `/financas/${nome}/`})),
   { nome: 'MEI', caminho: '/mei/' },

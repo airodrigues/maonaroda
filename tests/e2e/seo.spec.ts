@@ -10,7 +10,7 @@ test('sitemap só com páginas indexáveis', async ({ request }) => {
   expect(sitemap).toContain('/mei/');
   expect(sitemap).toContain('/mei/recibo/');
   expect(sitemap).toContain('/financas/financiamento/');
-  expect(sitemap).not.toContain('/documentos/');
+  for (const slug of ["cpf","cnpj","pis-pasep","cnh","inscricao-estadual","chave-nfe","ofx-para-excel"]) expect(sitemap).toContain('/documentos/'+slug+'/');
   expect(sitemap).not.toContain('/dev/');
   expect(sitemap).not.toContain('/404');
 });

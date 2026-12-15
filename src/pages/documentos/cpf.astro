@@ -1,0 +1,14 @@
+---
+import Cadastro from '../../components/documentos/Cadastro.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/documentos.css';
+
+const ferramenta = await ferramentaPorSlug('cpf');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio documentos">
+    <Cadastro tipo="cpf" nome="CPF" client:load />
+  </div>
+</Ferramenta>

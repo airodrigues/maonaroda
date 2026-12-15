@@ -50,3 +50,7 @@ O mesmo visual salvo para a página inicial vale para a seção MEI e as ferrame
 ## Finanças do dia a dia
 
 A escolha global D, E ou F alcança a página inicial, MEI e Finanças. O catálogo de Finanças organiza as oito ferramentas em até quatro colunas. Os controles dos gráficos alteram o mês em destaque, com valores equivalentes na tabela. A edição de taxas pelo visitante vale na simulação atual. Consulte [Finanças](FINANCAS.md) e [painel de índices](publicacao.md#painel-de-índices).
+
+## Documentos e fiscal
+
+O catálogo rosa reutiliza a grade de sete cartões de MEI e a seleção D, E ou F do painel, aplicada por [Pages Functions](../functions/documentos/). As sete miniaturas WebP ficam em [visuais/documentos](../public/visuais/documentos/). Os [controles da categoria](../src/styles/documentos.css) incluem regiões roláveis navegáveis pelo teclado, áreas de toque e os segmentos da chave fiscal. Consulte [Documentos e fiscal](DOCUMENTOS.md).

@@ -1,0 +1,14 @@
+---
+import Chave from '../../components/documentos/Chave.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/documentos.css';
+
+const ferramenta = await ferramentaPorSlug('chave-nfe');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio documentos">
+    <Chave client:load />
+  </div>
+</Ferramenta>

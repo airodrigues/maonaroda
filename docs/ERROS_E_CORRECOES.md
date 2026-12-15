@@ -15,3 +15,7 @@ A auditoria em celular identificou as miniaturas como o maior elemento visível,
 ## Testes de navegador no Windows
 
 Durante os testes de Finanças, o preview do Astro estava vinculado a `::1` e houve recusas de conexão com `localhost` em páginas diferentes. Os cinco casos passaram ao fixar `127.0.0.1` no preview e no Playwright. A verificação de requisições externas agora compara a origem completa configurada, incluindo porta. Se ocorrer falha de carregamento, conferir primeiro o endereço do servidor e as requisições do navegador.
+
+## Exemplo de inscrição paulista de produtor rural
+
+No [roteiro de SP](https://www.sintegra.gov.br/Cad_Estados/cad_SP.html), a conclusão do exemplo rural contém um zero extra. Usar os oito dígitos da demonstração, cuja soma ponderada é 91 e o resto é 3. Um teste cobre a máscara P-01100424.3/002. O segundo dígito empresarial usa pesos de 2 a 10 da direita para a esquerda, diferentes da sequência geral.

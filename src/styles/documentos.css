@@ -1,0 +1,62 @@
+@import './mei.css';
+.documentos .acoes,
+.segmentos {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.documentos .acoes > * {
+  flex: auto;
+}
+.documentos .rolagem {
+  max-height: 21rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.3rem;
+}
+.documentos .soltar {
+  border: 2px dashed var(--contorno);
+  border-radius: var(--radius-cartao);
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--color-assunto-documentos) 16%, var(--cartao));
+}
+.documentos .soltar label {
+  position: relative;
+  margin-bottom: 0.6rem;
+}
+.documentos .soltar label:focus-within {
+  outline: 3px solid var(--texto);
+  outline-offset: 4px;
+}
+.documentos .soltar input[type='file'] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  display: block;
+}
+.documentos .soltar,
+.documentos .arquivo,
+.documentos .campos-mei > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.documentos .botao {
+  cursor: pointer;
+}
+.segmentos span {
+  font-weight: 700;
+  border-radius: var(--radius-campo);
+  padding: 0.3rem 0.55rem;
+  background: var(--color-assunto-documentos);
+}
+.segmentos span:nth-child(3n + 2) {
+  background: var(--color-assunto-mei);
+}
+.segmentos span:nth-child(3n) {
+  background: var(--color-assunto-financas);
+}
