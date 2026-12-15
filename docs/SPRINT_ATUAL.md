@@ -1,6 +1,13 @@
 # Sprint atual • Documentos e fiscal
 
-Levantamento em 15/12/2026. As sete entradas estão previstas na coleção. [Escopo, referências e critérios propostos](DOCUMENTOS.md). Aguardando confirmação das opções para implementar. Nesta etapa houve apenas revisão do projeto e documentação, sem testes da aplicação, merge ou publicação.
+Em 15/12/2026 o proprietário aprovou as quatro propostas, as [sete ferramentas](DOCUMENTOS.md) e a publicação após aprovação dos testes. O site passa a oferecer 26 ferramentas. A aparência inicial continua E.
+
+## Verificações de Documentos e fiscal
+
+- `npm run verificar` aprovado. 437 testes de navegador passaram e quatro foram pulados pelas condições de resolução. Build de produção com 64 páginas e 3.335 links internos conferidos. Lighthouse aprovado em 33 URLs. Oito páginas da categoria com 100 em desempenho, acessibilidade e SEO.
+- A primeira execução passou com 189 testes unitários. Após ampliar casos para XML, prefixos de UF e múltiplas contas, os 193 passaram. Astro sem erros, avisos ou sugestões. Svelte sem erros e com 11 avisos em componentes anteriores. Dois testes independentes do painel e índices passaram.
+- No build final, mais 81 verificações de navegador passaram. Validação local D, F e E em 375, 412, 768 e 1280 px. Lotes de 1.000 números para cada gerador, chaves de NF-e e CT-e, dados sintéticos de conta e cartão, acentuação, centavos e textos protegidos no XLSX e CSV. Os testes não consultam cadastros nem enviam extratos.
+- Na publicação, conferir o hash da Cloudflare, sitemap, sete fluxos, aparência e autenticação do painel. Manter os casos de teste atualizados quando mudarem as regras de inscrição.
 
 ## Histórico • Finanças do dia a dia
 
