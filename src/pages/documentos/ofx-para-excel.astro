@@ -1,0 +1,14 @@
+---
+import Extrato from '../../components/documentos/Extrato.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/documentos.css';
+
+const ferramenta = await ferramentaPorSlug('ofx-para-excel');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio documentos">
+    <Extrato client:load />
+  </div>
+</Ferramenta>

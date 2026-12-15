@@ -37,8 +37,9 @@ const {
 
 const negocio = ferramenta.assunto === 'mei';
 const financas = ferramenta.assunto === 'financas';
-const catalogo = negocio || financas;
-const gerador = negocio && ferramenta.titulo.startsWith('Gerador');
+const documentos = ferramenta.assunto === 'documentos';
+const catalogo = negocio || financas || documentos;
+const gerador = documentos || negocio && ferramenta.titulo.startsWith('Gerador');
 const assunto = ASSUNTOS.find((a) => a.slug === ferramenta.assunto);
 if (!assunto) throw new Error(`Assunto inexistente: ${ferramenta.assunto}`);
 
@@ -67,7 +68,7 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
 ---
 
 <Base titulo={tituloPagina} descricao={descricao} canonica={url} jsonLd={jsonLd}>
-  <div class:list={catalogo ? 'capa-mei' : 'sobre-cor border-b-2 border-tinta bg-marca'}>
+  <div class:list={documentos ? 'capa-mei capa-documentos' : catalogo ? 'capa-mei' : 'sobre-cor border-b-2 border-tinta bg-marca'}>
     <div class="miolo pt-2 pb-6 sm:pb-8">
       <Trilha itens={trilha} />
       <div class="mt-2 flex items-center gap-4">

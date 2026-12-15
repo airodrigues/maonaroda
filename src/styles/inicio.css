@@ -564,3 +564,4 @@
 .catalogo-financas li:nth-child(8) { --tom:#ffbeac }
 .catalogo-financas h2 {font-size:clamp(1.25rem,1.65vw,1.5rem)}
 .catalogo-financas img {width:110px;height:110px}
+.capa-documentos {background:color-mix(in srgb,var(--color-assunto-documentos) 32%,var(--fundo))}

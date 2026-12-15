@@ -53,7 +53,7 @@ export const ASSUNTOS: Assunto[] = [
 ];
 
 export function usaCatalogo(caminho: string): boolean {
-  return caminho.startsWith('/mei/') || caminho.startsWith('/financas/');
+  return caminho.startsWith('/mei/') || caminho.startsWith('/financas/') || caminho.startsWith('/documentos/');
 }
 
 export function assuntoPorSlug(slug: string): Assunto | undefined {
