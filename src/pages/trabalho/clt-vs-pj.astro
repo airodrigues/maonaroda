@@ -1,0 +1,14 @@
+---
+import Trabalho from '../../components/ferramentas/Trabalho.svelte';
+import Ferramenta from '../../layouts/Ferramenta.astro';
+import { ferramentaPorSlug } from '../../lib/ferramentas';
+import '../../styles/mei.css';
+
+const ferramenta = await ferramentaPorSlug('clt-vs-pj');
+---
+
+<Ferramenta ferramenta={ferramenta}>
+  <div class="negocio">
+    <Trabalho tipo={ferramenta.slug} client:load />
+  </div>
+</Ferramenta>

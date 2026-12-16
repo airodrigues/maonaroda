@@ -45,7 +45,7 @@ test('página de assunto com ferramentas publicadas', async ({ page }) => {
     await expect(page.locator('main').getByRole('link', { name: new RegExp(`Calculadora de ${nome}`, 'i') })).toBeVisible();
   }
   const emBreve = page.locator('main').getByText('em breve', { exact: true });
-  expect(await emBreve.count()).toBeGreaterThan(0);
+  await expect(emBreve).toHaveCount(0);
   await expect(page.locator('main a', { hasText: 'em breve' })).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
