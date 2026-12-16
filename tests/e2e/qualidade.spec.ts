@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 // Páginas-tipo, com as calculadoras já preenchidas pela URL para o resultado entrar na conferência.
 const PAGINAS = [
   { nome: 'home', caminho: '/' },
+  ...["clt-vs-pj","horas-extras","seguro-desemprego","fgts","bolsa-estagio"].map(nome => ({nome, caminho:'/trabalho/'+nome+'/'})),
   { nome: 'assunto', caminho: '/trabalho/' },
   { nome: 'Documentos', caminho: '/documentos/' },
   ...["cpf","cnpj","pis-pasep","cnh","inscricao-estadual","chave-nfe","ofx-para-excel"].map(nome => ({nome,caminho:'/documentos/'+nome+'/'})),

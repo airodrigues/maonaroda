@@ -54,3 +54,7 @@ A escolha global D, E ou F alcança a página inicial, MEI e Finanças. O catál
 ## Documentos e fiscal
 
 O catálogo rosa reutiliza a grade de sete cartões de MEI e a seleção D, E ou F do painel, aplicada por [Pages Functions](../functions/documentos/). As sete miniaturas WebP ficam em [visuais/documentos](../public/visuais/documentos/). Os [controles da categoria](../src/styles/documentos.css) incluem regiões roláveis navegáveis pelo teclado, áreas de toque e os segmentos da chave fiscal. Consulte [Documentos e fiscal](DOCUMENTOS.md).
+
+## Trabalho e CLT
+
+O catálogo usa grade de nove miniaturas em até três colunas, com destaque amarelo. A home preserva os quatro atalhos originais e aponta para o catálogo completo. A seleção global se aplica a todas as rotas de assunto, inclusive faixas de salário, via [usaCatalogo](../src/data/assuntos.ts) e [Pages Functions](../functions/trabalho/). As cinco novas páginas compartilham [Trabalho.svelte](../src/components/ferramentas/Trabalho.svelte) e as [regras de 2026](regras-legais-2026.md#8-trabalho-e-clt-complementar).

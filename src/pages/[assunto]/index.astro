@@ -21,7 +21,7 @@ interface Props {
 
 const { assunto } = Astro.props;
 const ferramentas = (await doAssunto(assunto.slug)).sort((a, b) => Number(b.publicada) - Number(a.publicada));
-const catalogo = assunto.slug !== 'trabalho';
+const trabalho = assunto.slug === 'trabalho';
 const temPublicada = ferramentas.some((f) => f.publicada);
 const trilha = [
   { nome: 'Início', url: `${SITE.url}/` },
@@ -35,13 +35,10 @@ const trilha = [
   noindex={!temPublicada}
   jsonLd={[jsonLdTrilha(trilha)]}
 >
-  <div class:list={assunto.slug === 'documentos' ? 'capa-mei capa-documentos' : catalogo ? 'capa-mei' : ['sobre-cor border-b-2 border-tinta', assunto.cor]}>
+  <div class:list={assunto.slug === 'documentos' ? 'capa-mei capa-documentos' : trabalho ? 'capa-mei capa-trabalho' : 'capa-mei'}>
     <div class="miolo pt-2 pb-8">
       <Trilha itens={trilha} />
       <div class="mt-3 flex items-center gap-4">
-        {!catalogo && <span class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-campo border-2 border-tinta bg-papel sm:flex">
-          <Icone nome={assunto.icone} tamanho={28} />
-        </span>}
         <h1 class="text-4xl sm:text-5xl">{assunto.nome}</h1>
       </div>
       <p class="mt-3 max-w-leitura sm:text-lg">{assunto.intro}</p>
@@ -60,8 +57,8 @@ const trilha = [
         </p>
       )
     }
-    {catalogo && temPublicada ? (
-      <ul class:list={['catalogo-mei grid gap-5 sm:grid-cols-2', assunto.slug === 'financas' ? 'catalogo-financas lg:grid-cols-4' : 'lg:grid-cols-3']}>
+    {temPublicada ? (
+      <ul class:list={['catalogo-mei grid gap-5 sm:grid-cols-2', trabalho && 'catalogo-trabalho', assunto.slug === 'financas' ? 'catalogo-financas lg:grid-cols-4' : 'lg:grid-cols-3']}>
         {ferramentas.map(f => (
           <li>
             {f.publicada ? (

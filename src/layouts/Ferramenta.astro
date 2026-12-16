@@ -3,6 +3,7 @@
 // fontes, FAQ, relacionadas e aviso de estimativa. Nunca há anúncio entre formulário e resultado:
 // o primeiro espaço de anúncio fica depois da calculadora inteira.
 import { render } from 'astro:content';
+import '../styles/inicio.css';
 import Base from './Base.astro';
 import CartaoFerramenta from '../components/site/CartaoFerramenta.astro';
 import EspacoAnuncio from '../components/site/EspacoAnuncio.astro';
@@ -38,7 +39,7 @@ const {
 const negocio = ferramenta.assunto === 'mei';
 const financas = ferramenta.assunto === 'financas';
 const documentos = ferramenta.assunto === 'documentos';
-const catalogo = negocio || financas || documentos;
+const trabalho = ferramenta.assunto === 'trabalho';
 const gerador = documentos || negocio && ferramenta.titulo.startsWith('Gerador');
 const assunto = ASSUNTOS.find((a) => a.slug === ferramenta.assunto);
 if (!assunto) throw new Error(`Assunto inexistente: ${ferramenta.assunto}`);
@@ -68,11 +69,11 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
 ---
 
 <Base titulo={tituloPagina} descricao={descricao} canonica={url} jsonLd={jsonLd}>
-  <div class:list={documentos ? 'capa-mei capa-documentos' : catalogo ? 'capa-mei' : 'sobre-cor border-b-2 border-tinta bg-marca'}>
+  <div class:list={documentos ? 'capa-mei capa-documentos' : trabalho ? 'capa-mei capa-trabalho' : 'capa-mei'}>
     <div class="miolo pt-2 pb-6 sm:pb-8">
       <Trilha itens={trilha} />
       <div class="mt-2 flex items-center gap-4">
-        {catalogo && <img src={`/visuais/${ferramenta.assunto}/${ferramenta.slug}.webp`} alt="" width="86" height="86" class="h-16 w-16 shrink-0 sm:h-24 sm:w-24" />}
+        <img src={`/visuais/${ferramenta.assunto}/${ferramenta.slug}.webp`} alt="" width="86" height="86" class="h-16 w-16 shrink-0 sm:h-24 sm:w-24" />
         <h1 class="text-3xl sm:text-5xl">{titulo}</h1>
       </div>
       <p class="mt-2 max-w-leitura sm:text-lg">{descricao}</p>
@@ -99,7 +100,7 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
       {
         fontes.length > 0 && (
           <>
-            <h3>{catalogo ? 'Fontes e referências' : 'Fontes oficiais'}</h3>
+            <h3>{trabalho ? 'Fontes oficiais' : 'Fontes e referências'}</h3>
             <ul>
               {fontes.map((f) => (
                 <li>
@@ -135,7 +136,7 @@ const jsonLd = [jsonLdFerramenta(ferramenta, url), jsonLdTrilha(trilha), ...(faq
       )
     }
 
-    {!catalogo && <aside aria-label="Aviso" class="flex max-w-leitura gap-3 rounded-cartao border-2 border-dashed border-contorno p-4">
+    {trabalho && <aside aria-label="Aviso" class="flex max-w-leitura gap-3 rounded-cartao border-2 border-dashed border-contorno p-4">
       <Icone nome="info" tamanho={22} class="mt-0.5" />
       <p>
         O resultado é uma estimativa com as regras de {SITE.anoVigente} e não substitui o cálculo do RH, do contador

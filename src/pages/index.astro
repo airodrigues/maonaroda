@@ -8,13 +8,13 @@ import { destaques, itemBusca, doAssunto, urlFerramenta } from '../lib/ferrament
 import { jsonLdOrganizacao } from '../lib/seo';
 
 const maisUsadas = await destaques();
-const ferramentas = (await doAssunto('trabalho')).filter((f) => f.publicada);
 const atalhos: Record<string, [string, string]> = {
   'salario-liquido': ['Salário líquido', 'Veja quanto cai na conta após os descontos.'],
   'decimo-terceiro': ['13º salário', 'Confira o valor de cada parcela.'],
   ferias: ['Férias', 'Calcule o valor das férias com o adicional de um terço.'],
   rescisao: ['Rescisão', 'Entenda o que você recebe na saída do emprego.'],
 };
+const ferramentas = (await doAssunto('trabalho')).filter((f) => f.publicada && Object.hasOwn(atalhos, f.slug));
 ---
 <Base
   titulo={`${SITE.nome}: calculadoras grátis de salário, 13º, férias e rescisão`}
@@ -49,6 +49,7 @@ const atalhos: Record<string, [string, string]> = {
         );
       })}
     </section>
+    <a href="/trabalho/" class="col-span-full flex min-h-11 items-center justify-center gap-2 font-bold underline underline-offset-4">Ver todas de Trabalho e CLT <Icone nome="arrow-up-right" tamanho={20} /></a>
     <div class="garantias">
       <span><Icone nome="user-round-check" tamanho={18} />Sem cadastro</span>
       <span><Icone nome="shield-check" tamanho={18} />Dados só no seu navegador</span>
