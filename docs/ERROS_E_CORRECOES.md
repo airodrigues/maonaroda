@@ -19,3 +19,7 @@ Durante os testes de Finanças, o preview do Astro estava vinculado a `::1` e ho
 ## Exemplo de inscrição paulista de produtor rural
 
 No [roteiro de SP](https://www.sintegra.gov.br/Cad_Estados/cad_SP.html), a conclusão do exemplo rural contém um zero extra. Usar os oito dígitos da demonstração, cuja soma ponderada é 91 e o resto é 3. Um teste cobre a máscara P-01100424.3/002. O segundo dígito empresarial usa pesos de 2 a 10 da direita para a esquerda, diferentes da sequência geral.
+
+## Categoria com aparência antiga
+
+Uma exceção em [assunto] excluía Trabalho do catálogo ilustrado. A lista de assuntos com tema próprio e as rotas da Cloudflare também omitiam Trabalho. A seleção agora deriva de ASSUNTOS. Para cada assunto, validar o catálogo, as ferramentas e as páginas derivadas com o KV local nas opções D, F e E. Conferir o campo publicada em toda a coleção antes de afirmar que o catálogo está completo.
