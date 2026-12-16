@@ -19,9 +19,9 @@ export const ASSUNTOS: Assunto[] = [
     nome: 'Trabalho e CLT',
     cor: 'bg-assunto-trabalho',
     icone: 'briefcase',
-    descricao: 'Salário líquido, 13º, férias e rescisão para quem trabalha de carteira assinada.',
+    descricao: 'Do estágio à rescisão, simule sua renda e confira os direitos do trabalho.',
     intro:
-      'Contas de quem trabalha de carteira assinada: quanto cai na conta no fim do mês, quanto vem de 13º e de férias e o que você recebe se sair do emprego. Tudo com as regras de 2026 e a conta aberta, linha por linha.',
+      'Compare propostas CLT e PJ, confira o salário, as horas extras e o FGTS ou simule férias, 13º, rescisão, seguro-desemprego e bolsa de estágio.',
   },
   {
     slug: 'mei',
@@ -53,7 +53,7 @@ export const ASSUNTOS: Assunto[] = [
 ];
 
 export function usaCatalogo(caminho: string): boolean {
-  return caminho.startsWith('/mei/') || caminho.startsWith('/financas/') || caminho.startsWith('/documentos/');
+  return ASSUNTOS.some(({ slug }) => caminho.startsWith(`/${slug}/`));
 }
 
 export function assuntoPorSlug(slug: string): Assunto | undefined {
