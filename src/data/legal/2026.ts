@@ -150,3 +150,42 @@ export const calendario = {
   } as Record<string,string>,
   paixao: {2024:'03-29',2025:'04-18',2026:'04-03',2027:'03-26',2028:'04-14',2029:'03-30',2030:'04-19'} as Record<number,string>,
 };
+
+export const TRABALHO_2026 = {
+  conferidoEm: '2026-12-15',
+  fontes: [
+    'https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego/',
+    'https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal/',
+    'https://www.planalto.gov.br/ccivil_03/leis/l7998compilado.htm',
+    'https://www.fgts.gov.br/Paginas/trabalhador/saque/saque-aniversario.aspx',
+    'https://www.fgts.gov.br/Paginas/sobre-o-fgts/regras.aspx',
+    'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm',
+    'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm',
+    'https://www.planalto.gov.br/ccivil_03/leis/l0605.htm',
+    'https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026',
+    'https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal',
+  ],
+  seguro: {
+    vigencia: '2026-01-11',
+    primeira: 222217, segunda: 370399, fixa: 177774, teto: 251865,
+    inicial: 0.8, excedente: 0.5, periodo: 36,
+    pedidos: [
+      { minimo: 12, janela: 18 },
+      { minimo: 9, janela: 12 },
+      { minimo: 6, janela: 6 },
+    ],
+    parcelas: [{ meses: 24, quantidade: 5 }, { meses: 12, quantidade: 4 }, { meses: 6, quantidade: 3 }],
+  },
+  horas: { extra: 50, noturno: 20, minutosNoturnos: 52.5 },
+  recessoAnual: 30,
+  aprendiz: 0.02,
+  saque: [
+    { ate: 50000, taxa: 0.5, adicional: 0 },
+    { ate: 100000, taxa: 0.4, adicional: 5000 },
+    { ate: 500000, taxa: 0.3, adicional: 15000 },
+    { ate: 1000000, taxa: 0.2, adicional: 65000 },
+    { ate: 1500000, taxa: 0.15, adicional: 115000 },
+    { ate: 2000000, taxa: 0.1, adicional: 190000 },
+    { ate: null, taxa: 0.05, adicional: 290000 },
+  ],
+};
