@@ -1,6 +1,14 @@
 # Mão na Roda
 
-Calculadoras grátis para o público brasileiro: salário líquido, 13º, férias e rescisão, com as regras de 2026 e a conta explicada. Site estático (Astro + Svelte + Tailwind); tudo é calculado no navegador e nada do que a pessoa digita sai dele.
+Quanto chega à conta depois dos descontos? O Mão na Roda mostra o resultado e as etapas do cálculo de salário líquido, férias, 13º e rescisão. Os cálculos rodam no navegador.
+
+**Astro · Svelte · TypeScript · Tailwind CSS**
+
+## Como conferir um cálculo
+
+Para acompanhar o exemplo do salário líquido, comece pelas [tabelas anuais e suas fontes](src/data/legal/). Depois, veja como a [função de cálculo](src/lib/calc/salario-liquido.ts) aplica os descontos e compare os resultados com os [casos de teste](src/lib/calc/salario-liquido.test.ts).
+
+As regras documentadas para 2026 estão no [guia de referências](docs/regras-legais-2026.md).
 
 ## Comandos
 
@@ -38,3 +46,7 @@ docs/                    spec, plano, regras legais e guia de publicação
 - `docs/regras-legais-2026.md` — de onde vem cada valor e regra.
 - `docs/publicacao.md` — como publicar e como atualizar as tabelas a cada ano.
 - `AGENTS.md` — guia para quem (ou qual agente) for mexer no código.
+
+---
+
+[Mais projetos de Alexandre Iglesias Rodrigues](https://github.com/airodrigues)
