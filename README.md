@@ -1,4 +1,4 @@
-# Mão na Roda
+# ![Mão na Roda](./.github/capa.jpg)
 
 Quanto chega à conta depois dos descontos? O Mão na Roda mostra o resultado e as etapas do cálculo de salário líquido, férias, 13º e rescisão. Os cálculos rodam no navegador.
 
